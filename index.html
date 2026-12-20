@@ -2,214 +2,133 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#241006">
-<title>Chocolate — O‘zingizning shokoladingizni yarating</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1eb">
+<title>ChocoLab — Shokoladingizni yarating</title>
 <style>
-:root{--bg:#160903;--panel:#2b1409;--panel2:#3a1d0e;--gold:#f5bd4b;--gold2:#ffe09a;--text:#fff7e9;--muted:#c9ad8d;--line:#70401e;--danger:#e75b4e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 15%,#57270e 0,#210e05 42%,#120702 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:#1a0a04ed;border-bottom:1px solid #70401e;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:12px;backdrop-filter:blur(12px)}
-.logo{font-family:Georgia,serif;font-size:clamp(22px,3vw,34px);font-style:italic;color:var(--gold);font-weight:bold}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav button,.ghost{background:transparent;color:var(--text);border:1px solid transparent;padding:10px 13px;border-radius:22px}.nav button:hover,.nav button.active{background:var(--gold);color:#281204}.goldbtn{border:0;background:linear-gradient(135deg,#ffe09a,#e8a82e);color:#291404;font-weight:800;padding:13px 20px;border-radius:24px;box-shadow:0 5px 18px #d98d2740}.goldbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}.wrap{max-width:1400px;margin:auto;padding:26px 3%}.hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}.intro h1{font: bold clamp(34px,5vw,64px)/.98 Georgia,serif;margin:0 0 10px}.intro h1 span{color:var(--gold)}.intro p{color:var(--muted);font-size:17px}.builder,.previewbox,.adminbox,.product{background:linear-gradient(145deg,#3b1d0d,#1c0b04);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px #0005}.builder{padding:17px;margin-top:0}.builder .choices{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.builder .step{padding-bottom:12px;border-bottom:1px solid #70401e}.step{margin:0 0 17px}.step h3{font-size:16px;margin:0 0 10px;color:var(--gold2)}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.choice{min-width:0;background:#4a2815;border:1px solid #75421f;border-radius:12px;color:white;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}.choice .emoji{font-size:28px;line-height:1.25}.choice.selected{border:2px solid var(--gold);background:#603411;box-shadow:0 0 15px #f2b94d50}.choice small{color:var(--gold2)}
-.previewbox{padding:18px;display:flex;flex-direction:column;min-height:610px;overflow:hidden}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.preview-head h2{margin:0;color:var(--gold2);font:26px Georgia,serif}.hint{font-size:12px;color:var(--muted)}.stage{position:relative;flex:1;touch-action:none;cursor:grab;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse,#7b3b17 0,#351606 48%,#1a0a03 78%);border-radius:16px;margin:14px 0}
-.choco-shadow{position:absolute;width:min(78%,470px);height:210px;top:56%;left:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-13deg);background:#0008;filter:blur(20px);border-radius:30px}
-.choco{position:relative;width:min(76%,450px);height:230px;transform:rotateX(52deg) rotateZ(-13deg);transform-style:preserve-3d;transition:background .25s,filter .25s; border-radius:20px;background:linear-gradient(145deg,#7b3217,#351006 70%);box-shadow:inset 0 5px 8px #ffffff33,inset 0 -13px 15px #0008,0 24px 0 #210900,0 33px 30px #0009;border:3px solid #a85c2c}
-.choco:before{content:"";position:absolute;inset:8px;border-radius:13px;background:repeating-linear-gradient(0deg,transparent 0 51px,#17070066 52px 56px),repeating-linear-gradient(90deg,transparent 0 51px,#17070066 52px 56px);border:1px solid #d18b4b55}
-.choco:after{content:"";position:absolute;inset:0;border-radius:17px;background:linear-gradient(120deg,#fff3 0%,transparent 24%,transparent 72%,#0004 100%);pointer-events:none}
-.choco.milk{background:linear-gradient(145deg,#c77a3d,#713313 70%);border-color:#e6a15c}.choco.white{background:linear-gradient(145deg,#fff0c4,#c99d57 70%);border-color:#fff0c4}.choco.ruby{background:linear-gradient(145deg,#ed8b9b,#8d2943 70%);border-color:#ffb2bd}
-.topping{position:absolute;z-index:3;transform:translate(-50%,-50%) rotateZ(13deg) rotateX(-52deg);font-size:34px;line-height:1;cursor:grab;touch-action:none;filter:drop-shadow(2px 4px 2px #0009);user-select:none}.topping:active{cursor:grabbing}.topping.dragging{filter:drop-shadow(0 0 8px var(--gold))}.topping img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #f4c15c}.choice img{width:34px;height:34px;object-fit:cover;border-radius:8px}.product .pic img{width:100%;height:130px;object-fit:cover;border-radius:10px}.choco.auto-spin{animation:slowTurn 12s ease-in-out infinite alternate}.stage.turning{cursor:grabbing}.stage:after{content:"360°  •  Barmoq bilan aylantiring";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#ffe2a3;background:#2b1409bb;border:1px solid #9b642d;padding:7px 13px;border-radius:20px;white-space:nowrap;pointer-events:none}@keyframes slowTurn{0%{transform:rotateX(52deg) rotateZ(-13deg)}100%{transform:rotateX(48deg) rotateZ(8deg)}}.stage-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.stage-tools button{background:#351909;color:var(--gold2);border:1px solid var(--line);border-radius:18px;padding:8px 12px}.stage-tools button.active{background:var(--gold);color:#291404}.orderbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.price{font-size:clamp(22px,3vw,32px);color:var(--gold);font-weight:800}.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#321707;color:var(--gold);font-size:20px}
-.section-title{font:30px Georgia,serif;color:var(--gold2);margin:36px 0 15px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.catalog-type{background:linear-gradient(145deg,#4b2612,#241006);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center}.catalog-type .pic{font-size:44px;padding:12px}.catalog-type h3{margin:8px 0}.catalog-type p{color:var(--gold)}.product{padding:15px}.product .pic{font-size:54px;text-align:center;padding:18px;background:#4a2815;border-radius:14px}.product h3{margin:12px 0 5px}.product p{color:var(--gold);font-weight:bold}.product button{width:100%}
-.adminbox{padding:18px;margin-top:25px;display:none}.adminbox.show{display:block}.adminhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}.adminnav{display:flex;flex-direction:column;gap:8px}.adminnav button{background:#3b1d0d;border:1px solid var(--line);color:white;padding:12px;text-align:left;border-radius:10px}.admincontent{min-width:0}.admincontent h3{color:var(--gold2)}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #69401f;text-align:left}.admin-table input{width:110px;max-width:100%;background:#1c0d06;color:white;border:1px solid var(--line);border-radius:7px;padding:8px}.admin-table button{padding:7px 10px;border-radius:8px;border:0}.admin-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-form input,.admin-form select{background:#1c0d06;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:120px}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}.modal.show{display:flex}.modalcard{width:min(420px,100%);background:#2a1308;border:1px solid var(--gold);border-radius:18px;padding:22px}.modalcard input{width:100%;padding:12px;background:#160903;border:1px solid var(--line);border-radius:9px;color:white;margin:10px 0}.cartlist{max-height:45vh;overflow:auto}.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-footer{padding:30px;text-align:center;color:var(--muted);border-top:1px solid #593018;margin-top:35px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.previewbox{min-height:570px}.products{grid-template-columns:repeat(2,1fr)}.nav button{padding:8px}.admin-grid{grid-template-columns:1fr}.adminnav{display:grid;grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.topbar{padding:10px 3%;flex-wrap:wrap}.logo{font-size:24px}.nav{width:100%;justify-content:space-between;order:3}.nav button{font-size:12px;padding:7px 9px}.wrap{padding:18px 3%}.intro h1{font-size:39px}.builder{padding:12px}.choices{gap:6px}.choice{font-size:11px;padding:7px 2px}.choice .emoji{font-size:25px}.previewbox{padding:11px;min-height:500px}.stage{min-height:340px}.choco{height:175px}.topping{font-size:28px}.orderbar{align-items:flex-start}.orderbar .goldbtn{width:100%}.products{gap:9px}.product{padding:9px}.product .pic{font-size:40px}.admin-table{font-size:12px}.admin-table th,.admin-table td{padding:6px}.admin-table input{width:78px}.section-title{font-size:25px}}
+:root{--bg:#f4f1eb;--ink:#28231f;--muted:#817970;--line:#ded7cd;--card:#fffdfa;--accent:#6e422d;--accent2:#a66d45;--soft:#eee5dc;--shadow:0 8px 28px #2d1c1010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+button{font:inherit;cursor:pointer}.top{height:66px;background:#fffdfa;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold;color:var(--accent);letter-spacing:.2px}.nav{display:flex;gap:7px;align-items:center}.nav button{border:0;background:transparent;color:#554c44;padding:10px 13px;border-radius:22px;font-size:14px}.nav button.active,.nav button:hover{background:var(--soft);color:var(--accent);font-weight:700}.admin{border:1px solid var(--line)!important}
+.page{display:none;max-width:1240px;margin:22px auto;padding:0 18px}.page.active{display:block}
+.headline{display:flex;align-items:end;justify-content:space-between;margin:10px 0 18px}.headline h1{font: bold 28px Georgia,serif;margin:0}.headline p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.builder{display:grid;grid-template-columns: minmax(0,1fr) 340px;gap:16px;align-items:start}
+.maincol{display:grid;gap:14px}.preview-card,.panel,.summary,.catalog-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.preview-card{padding:18px;min-height:420px}.preview-top{display:flex;justify-content:space-between;align-items:center}.preview-top strong{font-size:15px}.sizes{display:flex;gap:5px;background:#f0ece6;padding:4px;border-radius:20px}.sizes button{border:0;background:transparent;padding:7px 13px;border-radius:16px;color:#756b62;font-size:12px}.sizes button.active{background:#fff;color:var(--accent);box-shadow:0 2px 8px #0001;font-weight:700}
+.stage{height:310px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#f5eee5 0,#eee7dd 58%,#e7ded3 100%);border-radius:14px;margin-top:14px}
+.stage:before{content:"";position:absolute;width:62%;height:45px;border-radius:50%;background:#8a6b5322;filter:blur(16px);bottom:47px}
+.choco{position:relative;width:280px;height:190px;border-radius:44% 44% 37% 37%/30% 30% 28% 28%;background:linear-gradient(145deg,#9b5d37,#65351f 55%,#472417);box-shadow:inset 0 7px 10px #ffffff38,inset 0 -12px 18px #28100670,0 20px 25px #3b1e1838;transform:rotate(-5deg);transition:.25s}
+.choco:before{content:"";position:absolute;inset:12px;border-radius:inherit;border:2px solid #d49a6755;box-shadow:inset 0 2px 5px #ffffff25}
+.choco.square{border-radius:20px;width:260px;height:190px}.choco.long{border-radius:30px;width:310px;height:145px}.choco.heart{width:220px;height:195px;border-radius:0;background:transparent;box-shadow:none;transform:rotate(-45deg) scale(.85)}
+.choco.heart:before{content:"";position:absolute;width:110px;height:170px;left:110px;top:0;background:linear-gradient(145deg,#9b5d37,#65351f 65%,#472417);border-radius:60px 60px 0 0;transform:rotate(-45deg);transform-origin:0 100%;border:0;box-shadow:inset 0 5px 9px #ffffff38,0 16px 20px #3b1e1838}
+.choco.heart:after{content:"";position:absolute;width:110px;height:170px;left:0;top:0;background:linear-gradient(145deg,#9b5d37,#65351f 65%,#472417);border-radius:60px 60px 0 0;transform:rotate(45deg);transform-origin:100% 100%;box-shadow:inset 0 5px 9px #ffffff38}
+.choco.white{background:linear-gradient(145deg,#fff0c9,#d7b982 60%,#b18c58)}.choco.dark{background:linear-gradient(145deg,#59301f,#32170f 60%,#1e0d08)}
+.choco .topping{position:absolute;z-index:2;font-size:25px;filter:drop-shadow(0 2px 2px #32180a55);transform:translate(-50%,-50%);pointer-events:none}
+.rotate-note{position:absolute;bottom:12px;color:#7b7066;font-size:12px}
+.control-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.outline{background:#fffdfa;border:1px solid var(--line);color:#574b41;border-radius:20px;padding:9px 14px;font-size:13px}
+.panel{padding:16px}.panel h2{font: bold 18px Georgia,serif;margin:0 0 13px}.side{display:grid;gap:14px}.field-label{font-size:12px;color:var(--muted);margin:12px 0 7px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 5px;text-align:center;color:#51483f;min-width:0}.choice .emoji{display:block;font-size:24px;margin-bottom:4px}.choice small{font-size:11px;line-height:1.2;display:block}.choice.selected{border:2px solid var(--accent2);background:#f7eee6;color:var(--accent);padding:8px 4px}
+.tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 9px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 11px;font-size:12px;color:#695f56}.tabs button.active{background:var(--accent);color:white;border-color:var(--accent)}
+.addons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.addon{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 3px;text-align:center;color:#554b42;position:relative}.addon .emoji{display:block;font-size:24px}.addon small{font-size:10px;display:block;margin-top:3px}.addon.selected{border:2px solid var(--accent2);background:#f7eee6;padding:7px 2px}.addon.selected:after{content:"✓";position:absolute;right:4px;top:3px;background:var(--accent);color:white;border-radius:50%;width:16px;height:16px;font-size:11px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.summary{padding:17px;position:sticky;top:82px}.summary .total{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0 14px}.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--accent);color:#fff;font-weight:700}.secondary{width:100%;border:1px solid var(--line);background:white;color:#574b41;border-radius:13px;padding:12px;margin-top:8px}
+.catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.catalog-card{overflow:hidden}.catalog-img{height:145px;background:linear-gradient(145deg,#f1e5d8,#d9c5b2);display:grid;place-items:center;font-size:60px}.catalog-card div:last-child{padding:13px}.catalog-card strong{display:block}.catalog-card small{color:var(--muted)}.catalog-card button{margin-top:10px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px;color:var(--accent)}
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:14px}.admin-menu,.admin-content{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.admin-menu button{display:block;width:100%;text-align:left;background:#f7f4ef;border:0;padding:11px;border-radius:9px;margin:5px 0}.admin-content input,.admin-content select{padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px;width:calc(50% - 12px)}.admin-content button{padding:10px 14px;border:0;border-radius:9px;background:var(--accent);color:white}
+.cart-list{display:grid;gap:10px}.cart-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between}
+@media(max-width:800px){.top{height:auto;min-height:58px;padding:9px 12px;align-items:flex-start;gap:8px;flex-direction:column}.nav{width:100%;overflow:auto}.nav button{font-size:12px;padding:8px 10px;white-space:nowrap}.page{margin:14px auto;padding:0 10px}.headline h1{font-size:23px}.builder{grid-template-columns:1fr}.preview-card{padding:12px;min-height:350px}.stage{height:270px}.choco{width:235px;height:160px}.choco.square{width:230px;height:160px}.choco.long{width:275px;height:125px}.side{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.summary{position:static}.addons{grid-template-columns:repeat(5,1fr)}.catalog{grid-template-columns:repeat(2,1fr)}.admin-layout{grid-template-columns:1fr}}
+@media(max-width:380px){.addons{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="logo">🍃 Chocolate</div>
+<header class="top">
+  <div class="logo">ChocoLab</div>
   <nav class="nav">
-    <button class="active" onclick="goTop()">Bosh sahifa</button>
-    <button onclick="document.getElementById('catalog').scrollIntoView()">Katalog</button>
-    <button onclick="document.getElementById('builder').scrollIntoView()">Yaratish</button>
-    <button onclick="openCart()">🛒 Savat <span id="cartCount">0</span></button>
-    <button onclick="adminEntry()">♛ Admin</button>
+    <button class="active" onclick="showPage('builder',this)">Shokolad yasash</button>
+    <button onclick="showPage('catalog',this)">Katalog</button>
+    <button onclick="showPage('cart',this)">🛒 Savat <span id="cartCount">0</span></button>
+    <button class="admin" onclick="showPage('admin',this)">Admin</button>
   </nav>
 </header>
-<main class="wrap">
- <section class="hero">
-  <div class="intro"><h1>O‘zingizning <span>shokoladingizni</span> yarating</h1><p>Sevimli ta’m, o‘z tanlovingiz!</p></div>
-  <div class="previewbox">
-   <div class="preview-head"><h2>3D shokolad ustaxonasi</h2><span class="hint">Barmog‘ingiz bilan ushlab aylantiring</span></div>
-   <div class="stage" id="stage">
-    <div class="choco-shadow"></div><div class="choco" id="choco"></div>
-   </div>
-   <div id="selectedList" class="hint" style="min-height:24px;margin:0 0 8px;text-align:center">Hozircha qo‘shimcha tanlanmagan</div>
-   <div class="stage-tools">
-    <button onclick="rotateChoco(-18)">↶ Chapga</button><button onclick="rotateChoco(18)">↷ O‘ngga</button><button onclick="resetView()">⟲ Ko‘rinishni tiklash</button><button onclick="removeSelected()">✕ Tanlanganni olish</button><button onclick="clearToppings()">🧹 Shokoladni tozalash</button>
-   </div>
-   <div class="orderbar" style="margin-top:15px">
-    <div><div class="hint">Miqdor</div><div class="qty"><button onclick="changeQty(-1)">−</button><b id="qty">1</b><button onclick="changeQty(1)">+</button></div></div>
-    <div class="price" id="totalPrice">35 000 so‘m</div>
-    <button class="goldbtn" onclick="addToCart()">🛒 Savatga qo‘shish</button>
-   </div>
+
+<main id="builder" class="page active">
+  <div class="headline"><div><h1>O‘zingizning shokoladingizni yarating</h1><p>Tanlang, qo‘shing va natijani darhol ko‘ring.</p></div></div>
+  <div class="builder">
+    <div class="maincol">
+      <section class="preview-card">
+        <div class="preview-top"><strong>Sizning shokoladingiz</strong><div class="sizes"><button onclick="setSize('S',this)">S</button><button class="active" onclick="setSize('M',this)">M</button><button onclick="setSize('L',this)">L</button></div></div>
+        <div class="stage"><div id="choco" class="choco"><div id="toppings"></div></div><div class="rotate-note">↔ Barmoq bilan aylantiring · 360° ko‘rinish</div></div>
+        <div class="control-row"><button class="outline" onclick="rotate(-15)">↶ Chapga</button><button class="outline" onclick="rotate(15)">↷ O‘ngga</button><button class="outline" onclick="resetDesign()">⟲ Tozalash</button></div>
+      </section>
+      <section class="panel">
+        <h2>Qo‘shimchalar — bosib tanlang</h2>
+        <div class="tabs" id="tabs">
+          <button class="active" onclick="renderAddons('fruit',this)">Mevalar</button>
+          <button onclick="renderAddons('nuts',this)">Yong‘oqlar</button>
+          <button onclick="renderAddons('drizzle',this)">Ustki bezak</button>
+          <button onclick="renderAddons('crunch',this)">Qarsildoq</button>
+        </div>
+        <div class="addons" id="addons"></div>
+      </section>
+    </div>
+    <aside class="side">
+      <section class="panel"><h2>Shokolad turini tanlang</h2><div class="grid" id="bases"></div></section>
+      <section class="panel"><h2>Shaklini tanlang</h2><div class="grid" id="shapes"></div></section>
+      <section class="panel"><h2>Ichki nachinka</h2><div class="grid" id="fillings"></div></section>
+      <section class="summary">
+        <div style="font-size:13px;color:var(--muted)">Taxminiy jami narx</div><div class="total" id="total">45 000 so‘m</div>
+        <button class="primary" onclick="addToCart()">Savatga qo‘shish</button>
+        <button class="secondary" onclick="resetDesign()">Yangidan boshlash</button>
+      </section>
+    </aside>
   </div>
-  <div class="builder" id="builder">
-   <h2 class="section-title" style="margin:0 0 16px">Shokoladingizni bezang</h2>
-   <div class="step"><h3>1. Shokolad turini tanlang</h3><div class="choices" id="chocoChoices"></div></div>
-   <div class="step"><h3>2. Mevalar qo‘shing</h3><div class="choices" id="fruitChoices"></div></div>
-   <div class="step"><h3>3. Yong‘oqlar qo‘shing</h3><div class="choices" id="nutChoices"></div></div>
-   <div class="step"><h3>4. Qo‘shimchalar</h3><div class="choices" id="extraChoices"></div></div>
-   <p class="hint">Pastdagi mahsulotlardan tanlang — ular 3D shokolad ustida ko‘rinadi. Bezaklarni shokolad ustida barmoq bilan ushlab, istagan joyingizga suring.</p>
-  </div>
- </section>
- <section id="catalog"><h2 class="section-title">Shokolad turlari katalogi</h2><div class="products" id="chocoCatalog"></div><h2 class="section-title">Tayyor shokoladlar</h2><div class="products" id="products"></div></section>
- <section class="adminbox" id="adminBox">
-  <div class="adminhead"><h2 style="color:var(--gold)">♛ Admin boshqaruv paneli</h2><button class="ghost" onclick="adminLogout()">Chiqish</button></div>
-  <div class="admin-grid">
-   <aside class="adminnav"><button onclick="showAdminTab('prices')">💰 Narxlarni boshqarish</button><button onclick="showAdminTab('products')">🍫 Katalog mahsulotlari</button><button onclick="showAdminTab('ingredients')">🍓 Meva va qo‘shimcha qo‘shish</button><button onclick="showAdminTab('orders')">📦 Buyurtmalar</button><button onclick="showAdminTab('password')">🔐 Parolni almashtirish</button></aside>
-   <div class="admincontent" id="adminContent"></div>
-  </div>
- </section>
 </main>
-<footer>© <span id="year"></span> Chocolate. Har bir lazzatda baxt!</footer>
 
-<div class="modal" id="loginModal"><div class="modalcard"><h2 style="color:var(--gold)">Admin kirish</h2><p class="hint">Admin parolini kiriting.</p><input id="adminPass" type="password" placeholder="Parol"><p class="hint" id="loginError"></p><button class="goldbtn" onclick="loginAdmin()">Kirish</button> <button class="ghost" onclick="closeModal('loginModal')">Bekor qilish</button></div></div>
-<div class="modal" id="cartModal"><div class="modalcard"><h2 style="color:var(--gold)">Savat</h2><div class="cartlist" id="cartItems"></div><h3 id="cartTotal"></h3><input id="customerName" placeholder="Ismingiz"><input id="customerPhone" placeholder="Telefon raqamingiz"><button class="goldbtn" onclick="placeOrder()">Buyurtma berish</button> <button class="ghost" onclick="closeModal('cartModal')">Yopish</button></div></div>
-
+<main id="catalog" class="page">
+  <div class="headline"><div><h1>Shokolad katalogi</h1><p>O‘zingizga yoqqan turini tanlab, yasash oynasiga o‘ting.</p></div></div>
+  <div class="catalog" id="catalogItems"></div>
+</main>
+<main id="cart" class="page">
+  <div class="headline"><div><h1>Savat</h1><p>Tanlangan shokoladlaringiz.</p></div></div>
+  <div class="panel"><div class="cart-list" id="cartItems">Hozircha savat bo‘sh.</div><h2 id="cartTotal"></h2><button class="primary" onclick="alert('Buyurtma yuborish keyingi bosqichda ulanadi.')">Buyurtma berish</button></div>
+</main>
+<main id="admin" class="page">
+  <div class="headline"><div><h1>Admin boshqaruvi</h1><p>Mahsulotlar va narxlarni boshqarish.</p></div></div>
+  <div class="admin-layout">
+    <div class="admin-menu"><button>Mahsulotlar katalogi</button><button>Narxlar</button><button>Qo‘shimchalar</button><button>Buyurtmalar</button><button>Sayt sozlamalari</button></div>
+    <div class="admin-content"><h2>Yangi mahsulot qo‘shish</h2><input id="newName" placeholder="Mahsulot nomi"><input id="newPrice" type="number" placeholder="Narxi (so‘m)"><select id="newType"><option>Shokolad</option><option>Nachinka</option><option>Qo‘shimcha</option></select><button onclick="adminAdd()">Katalogga qo‘shish</button><div id="adminList" style="margin-top:16px"></div><p style="color:#817970;font-size:12px">Bu demo versiya: admin o‘zgarishlari ushbu qurilma brauzerida saqlanadi.</p></div>
+  </div>
+</main>
 <script>
-const defaultData={
- ingredients:[
-  {id:'dark',name:'Qora shokolad',group:'choco',emoji:'🍫',price:35000,color:'dark'},
-  {id:'milk',name:'Sutli shokolad',group:'choco',emoji:'🍫',price:37000,color:'milk'},
-  {id:'white',name:'Oq shokolad',group:'choco',emoji:'🤍',price:38000,color:'white'},
-  {id:'ruby',name:'Ruby shokolad',group:'choco',emoji:'🍓',price:42000,color:'ruby'},
-  {id:'strawberry',name:'Qulupnay',group:'fruit',emoji:'🍓',price:4000},
-  {id:'blueberry',name:'Ko‘k meva',group:'fruit',emoji:'🫐',price:4500},
-  {id:'banana',name:'Banan',group:'fruit',emoji:'🍌',price:3000},
-  {id:'raspberry',name:'Malina',group:'fruit',emoji:'🍒',price:4000},
-  {id:'almond',name:'Bodom',group:'nut',emoji:'🌰',price:3000},
-  {id:'walnut',name:'Yong‘oq',group:'nut',emoji:'🥜',price:3000},
-  {id:'pistachio',name:'Pista',group:'nut',emoji:'🫒',price:3500},
-  {id:'cashew',name:'Keshyu',group:'nut',emoji:'🥜',price:4000},
-  {id:'caramel',name:'Karamel',group:'extra',emoji:'🟫',price:2500},
-  {id:'marshmallow',name:'Marshmallow',group:'extra',emoji:'⬜',price:2500},
-  {id:'cookie',name:'Pechenye',group:'extra',emoji:'🍪',price:3000},
-  {id:'coconut',name:'Kokos',group:'extra',emoji:'🥥',price:2500}
- ],
- products:[
-  {id:1,name:'Classic Dark',price:35000,emoji:'🍫'},
-  {id:2,name:'Berry Delight',price:42000,emoji:'🍓'},
-  {id:3,name:'Nut Paradise',price:46000,emoji:'🥜'},
-  {id:4,name:'White Fantasy',price:40000,emoji:'🤍'}
- ]
+const baseData=[['milk','Sutli shokolad','🍫',0],['dark','Qora shokolad','🍫',3000],['white','Oq shokolad','🤍',4000]];
+const shapeData=[['round','Dumaloq','◯',0],['square','To‘rtburchak','▦',0],['long','Uzun','▬',5000],['heart','Yurakcha','♥',5000]];
+const fillData=[['hazel','Funduk kremi','🌰',6000],['pista','Pista kremi','🟢',7000],['caramel','Karamel','🍯',5000],['berry','Rezavor krem','🍓',6000],['vanilla','Vanil kremi','🤍',5000],['none','Nachinkasiz','—',0]];
+const addonData={
+ fruit:[['strawberry','Qulupnay','🍓',4000],['banana','Banan','🍌',3000],['blueberry','Ko‘k meva','🫐',4000],['raspberry','Malina','🍇',4000],['orange','Apelsin','🍊',3000]],
+ nuts:[['pistachio','Pista','🥜',5000],['almond','Bodom','🌰',4000],['hazelnut','Funduk','🌰',5000],['walnut','Yong‘oq','🥜',4000],['coconut','Kokos','🥥',3000]],
+ drizzle:[['milkdrip','Sutli chiziq','〰️',2000],['whitedrip','Oq shokolad','🤍',2000],['darkdrip','Qora shokolad','🍫',2000],['sprinkle','Sepma bezak','✨',2500]],
+ crunch:[['wafer','Vafli','🧇',3000],['cookie','Pechenye','🍪',3000],['crisp','Qarsildoq don','⚪',2500],['cereal','Donachalar','🌾',2500]]
 };
-let data=JSON.parse(localStorage.getItem('chocoData')||'null')||defaultData;
-let cart=JSON.parse(localStorage.getItem('chocoCart')||'[]');
-let selectedChoco='dark',qty=1,selectedTopping=null,placed=[],rotation=-13,admin=false,adminPassword=localStorage.getItem('chocoAdminPass')||'choco2026';
-const money=n=>Math.round(n).toLocaleString('uz-UZ')+' so‘m';
-const save=()=>localStorage.setItem('chocoData',JSON.stringify(data));
-const ingredient=id=>data.ingredients.find(x=>x.id===id);
-const visual=x=>x.image?`<img src="${x.image}" alt="${x.name}">`:x.emoji;
-function renderChoices(){
- const groups={choco:'chocoChoices',fruit:'fruitChoices',nut:'nutChoices',extra:'extraChoices'};
- Object.entries(groups).forEach(([group,elid])=>{
-  document.getElementById(elid).innerHTML=data.ingredients.filter(x=>x.group===group).map(x=>{
-   const chosen=group==='choco'?selectedChoco===x.id:placed.some(p=>p.id===x.id);
-   return `<button class="choice ${chosen?'selected':''}" onclick="${group==='choco'?`selectChoco('${x.id}')`:`addTopping('${x.id}')`}"><span class="emoji">${visual(x)}</span><span>${x.name}</span><small>${group==='choco'?money(x.price):'+'+money(x.price)}</small></button>`;
-  }).join('');
- });
-}
-function selectChoco(id){selectedChoco=id;document.getElementById('choco').className='choco '+(ingredient(id)?.color||'dark');updatePrice();renderChoices()}
-function addTopping(id){
- const item=ingredient(id);if(!item)return;
- const index=placed.length;placed.push({id,uid:Date.now()+Math.random(),x:20+(index%4)*19,y:24+(Math.floor(index/4)%3)*22});
- renderToppings();renderChoices();updatePrice();
-}
-function renderToppings(){
- const choco=document.getElementById('choco');choco.querySelectorAll('.topping').forEach(e=>e.remove());
- placed.forEach(p=>{
-  const item=ingredient(p.id);if(!item)return;
-  const el=document.createElement('div');el.className='topping'+(selectedTopping===p.uid?' dragging':'');el.innerHTML=item.image?`<img src="${item.image}" alt="${item.name}">`:item.emoji;el.style.left=p.x+'%';el.style.top=p.y+'%';el.dataset.uid=p.uid;
-  el.addEventListener('pointerdown',startDrag);el.addEventListener('click',e=>{e.stopPropagation();selectedTopping=p.uid;renderToppings()});
-  choco.appendChild(el);
- });
- const list=document.getElementById('selectedList');if(list)list.textContent=placed.length?'Tanlanganlar: '+placed.map(p=>ingredient(p.id)?.name).filter(Boolean).join(' · '):'Hozircha qo‘shimcha tanlanmagan';
-}
-let drag=null;
-function startDrag(e){
- e.preventDefault();e.stopPropagation();const el=e.currentTarget;selectedTopping=Number(el.dataset.uid)||el.dataset.uid;
- const p=placed.find(x=>String(x.uid)===String(el.dataset.uid));if(!p)return;
- drag={el,p};el.setPointerCapture(e.pointerId);el.classList.add('dragging');
- el.addEventListener('pointermove',moveDrag);el.addEventListener('pointerup',endDrag,{once:true});el.addEventListener('pointercancel',endDrag,{once:true});
-}
-function moveDrag(e){if(!drag)return;const r=document.getElementById('choco').getBoundingClientRect();drag.p.x=Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100));drag.p.y=Math.max(5,Math.min(95,(e.clientY-r.top)/r.height*100));drag.el.style.left=drag.p.x+'%';drag.el.style.top=drag.p.y+'%'}
-function endDrag(){if(drag){drag.el.classList.remove('dragging');drag.el.removeEventListener('pointermove',moveDrag);drag=null}}
-function removeSelected(){if(selectedTopping!==null){placed=placed.filter(p=>String(p.uid)!==String(selectedTopping));selectedTopping=null;renderToppings();renderChoices();updatePrice()}}
-function clearToppings(){placed=[];selectedTopping=null;renderToppings();renderChoices();updatePrice()}
-let viewX=52,viewY=-13,viewZ=0,turning=null;
-function applyView(){const c=document.getElementById('choco');c.classList.remove('auto-spin');c.style.transform=`rotateX(${viewX}deg) rotateY(${viewY}deg) rotateZ(${viewZ}deg)`}
-function rotateChoco(n){viewY+=n;applyView()}
-function resetView(){viewX=52;viewY=-13;viewZ=0;applyView()}
-const stageEl=document.getElementById('stage');
-stageEl.addEventListener('pointerdown',e=>{if(e.target.closest('.topping'))return;turning={x:e.clientX,y:e.clientY,startX:viewX,startY:viewY};stageEl.classList.add('turning');stageEl.setPointerCapture(e.pointerId)});
-stageEl.addEventListener('pointermove',e=>{if(!turning)return;viewY=turning.startY+(e.clientX-turning.x)*.65;viewX=Math.max(12,Math.min(78,turning.startX-(e.clientY-turning.y)*.45));applyView()});
-function stopTurning(){turning=null;stageEl.classList.remove('turning')}
-stageEl.addEventListener('pointerup',stopTurning);stageEl.addEventListener('pointercancel',stopTurning);
-function changeQty(n){qty=Math.max(1,Math.min(30,qty+n));document.getElementById('qty').textContent=qty;updatePrice()}
-function currentPrice(){return (ingredient(selectedChoco)?.price||35000)+placed.reduce((s,p)=>s+(ingredient(p.id)?.price||0),0)}
-function updatePrice(){document.getElementById('totalPrice').textContent=money(currentPrice()*qty)}
-function addToCart(){const item={name:(ingredient(selectedChoco)?.name||'Shokolad')+' + '+placed.map(p=>ingredient(p.id)?.name).filter(Boolean).join(', '),price:currentPrice(),qty,details:placed.map(p=>p.id)};cart.push(item);localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();alert('Shokolad savatga qo‘shildi!')}
-function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function openCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><span>${x.name}<br><small>${x.qty} dona</small></span><b>${money(x.price*x.qty)}</b><button onclick="removeCart(${i})">✕</button></div>`).join(''):'Savat hozircha bo‘sh';document.getElementById('cartTotal').textContent='Jami: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0));document.getElementById('cartModal').classList.add('show')}
-function removeCart(i){cart.splice(i,1);localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();openCart()}
-function placeOrder(){if(!cart.length){alert('Savat bo‘sh');return}const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim();if(!name||!phone){alert('Ism va telefon raqamini kiriting');return}let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');orders.push({name,phone,items:cart,total:cart.reduce((s,x)=>s+x.price*x.qty,0),date:new Date().toLocaleString('uz-UZ')});localStorage.setItem('chocoOrders',JSON.stringify(orders));cart=[];localStorage.setItem('chocoCart','[]');updateCartCount();closeModal('cartModal');alert('Buyurtmangiz qabul qilindi!')}
-
-function renderProducts(){
- document.getElementById('products').innerHTML=data.products.map(p=>`<article class="product"><div class="pic">${p.image?`<img src="${p.image}" alt="${p.name}">`:(p.emoji||'🍫')}</div><h3>${p.name}</h3><p>${money(p.price)}</p><button class="goldbtn" onclick="quickAdd(${p.id})">Savatga qo‘shish</button></article>`).join('');
- const types=data.ingredients.filter(x=>x.group==='choco');
- document.getElementById('chocoCatalog').innerHTML=types.map(x=>`<article class="catalog-type"><div class="pic">${visual(x)}</div><h3>${x.name}</h3><p>${money(x.price)}</p><button class="goldbtn" onclick="selectChoco('${x.id}');document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Shuni tanlash</button></article>`).join('');
-}
-function quickAdd(id){const p=data.products.find(x=>x.id===id);if(!p)return;cart.push({name:p.name,price:p.price,qty:1});localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();alert('Savatga qo‘shildi')}
-function adminEntry(){if(admin){document.getElementById('adminBox').classList.add('show');document.getElementById('adminBox').scrollIntoView();return}document.getElementById('loginModal').classList.add('show')}
-function loginAdmin(){if(document.getElementById('adminPass').value===adminPassword){admin=true;closeModal('loginModal');document.getElementById('adminBox').classList.add('show');showAdminTab('prices');document.getElementById('adminBox').scrollIntoView()}else document.getElementById('loginError').textContent='Parol noto‘g‘ri'}
-function adminLogout(){admin=false;document.getElementById('adminBox').classList.remove('show')}
-function showAdminTab(tab){
- if(!admin)return;const box=document.getElementById('adminContent');
- if(tab==='prices'){box.innerHTML='<h3>Mahsulot va qo‘shimchalar narxi</h3><table class="admin-table"><thead><tr><th>Nomi</th><th>Narxi (so‘m)</th><th>Saqlash</th></tr></thead><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td><input type="number" min="0" id="price-${x.id}" value="${x.price}"></td><td><button class="goldbtn" onclick="saveIngredientPrice('${x.id}')">Saqlash</button></td></tr>`).join('')+'</tbody></table>'}
- if(tab==='products'){box.innerHTML='<h3>Katalog mahsulotlari</h3><div class="admin-form"><input id="newName" placeholder="Mahsulot nomi"><input id="newPrice" type="number" placeholder="Narxi"><input id="newEmoji" placeholder="Emoji" value="🍫"><input id="newImage" type="file" accept="image/*" aria-label="Mahsulot rasmi"><button class="goldbtn" onclick="addProduct()">+ Qo‘shish</button></div><table class="admin-table"><tbody>'+data.products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${money(p.price)}</td><td><button onclick="editProduct(${p.id})">Tahrirlash</button> <button onclick="deleteProduct(${p.id})">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
- if(tab==='ingredients'){box.innerHTML='<h3>Yangi meva yoki qo‘shimcha qo‘shish</h3><div class="admin-form"><input id="ingredientName" placeholder="Nomi (masalan, Mango)"><input id="ingredientEmoji" placeholder="Emoji" value="🥭"><select id="ingredientGroup"><option value="fruit">Meva</option><option value="nut">Yong‘oq</option><option value="extra">Qo‘shimcha</option><option value="choco">Shokolad turi</option></select><input id="ingredientPrice" type="number" min="0" placeholder="Narxi (so‘m)"><input id="ingredientImage" type="file" accept="image/*" aria-label="Mahsulot rasmi"><button class="goldbtn" onclick="addIngredient()">+ Katalogga qo‘shish</button></div><h3>Mavjud meva va qo‘shimchalar</h3><table class="admin-table"><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td>${x.group==='fruit'?'Meva':x.group==='nut'?'Yong‘oq':x.group==='extra'?'Qo‘shimcha':'Shokolad'}</td><td>${money(x.price)}</td><td><button onclick="deleteIngredient('${x.id}')">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
- if(tab==='orders'){let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');box.innerHTML='<h3>Mijoz buyurtmalari</h3>'+(orders.length?orders.slice().reverse().map(o=>`<div class="product" style="margin:8px 0"><b>${o.name}</b> · ${o.phone}<p>${o.date}</p><p>${o.items.map(i=>i.name+' × '+i.qty).join('<br>')}</p><strong>${money(o.total)}</strong></div>`).join(''):'Hozircha buyurtma yo‘q')}
- if(tab==='password'){box.innerHTML='<h3>Admin parolini almashtirish</h3><div class="admin-form"><input id="newPassword" type="password" placeholder="Yangi parol"><button class="goldbtn" onclick="changePassword()">Saqlash</button></div><p class="hint">Dastlabki parol: choco2026. Birinchi kirishda uni almashtiring.</p>'}
-}
-function readImage(input){return new Promise(resolve=>{const file=input?.files?.[0];if(!file)return resolve('');if(!file.type.startsWith('image/'))return resolve('');if(file.size>1200000){alert('Rasm hajmi 1.2 MB dan kichik bo‘lsin');return resolve('')}const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve('');reader.readAsDataURL(file)})}
-async function addIngredient(){
- const name=document.getElementById('ingredientName').value.trim();
- const emoji=document.getElementById('ingredientEmoji').value.trim()||'🍫';
- const group=document.getElementById('ingredientGroup').value;
- const price=Number(document.getElementById('ingredientPrice').value);
- if(!name||!Number.isFinite(price)||price<0)return alert('Nom va narxni to‘g‘ri kiriting');
- const image=await readImage(document.getElementById('ingredientImage'));
- const id='custom_'+Date.now();
- data.ingredients.push({id,name,emoji,group,price,image});
- save();renderChoices();renderProducts();updatePrice();showAdminTab('ingredients');
- alert('Yangi mahsulot katalogga qo‘shildi');
-}
-function deleteIngredient(id){
- if(['dark','milk','white','ruby'].includes(id))return alert('Asosiy shokolad turlarini bu yerdan o‘chira olmaysiz.');
- if(!confirm('Bu mahsulotni katalogdan o‘chirasizmi?'))return;
- data.ingredients=data.ingredients.filter(x=>x.id!==id);placed=placed.filter(x=>x.id!==id);
- if(selectedChoco===id)selectedChoco='dark';save();renderChoices();renderToppings();renderProducts();updatePrice();showAdminTab('ingredients');
-}
-function saveIngredientPrice(id){const v=Number(document.getElementById('price-'+id).value);if(!Number.isFinite(v)||v<0)return alert('Narxni to‘g‘ri kiriting');ingredient(id).price=v;save();renderChoices();updatePrice();showAdminTab('prices');alert('Narx saqlandi')}
-async function addProduct(){const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),emoji=document.getElementById('newEmoji').value||'🍫';if(!name||price<0||!Number.isFinite(price))return alert('Nom va narxni to‘g‘ri kiriting');const image=await readImage(document.getElementById('newImage'));data.products.push({id:Date.now(),name,price,emoji,image});save();renderProducts();showAdminTab('products')}
-function editProduct(id){const p=data.products.find(x=>x.id===id);const n=prompt('Mahsulot nomi',p.name);if(n===null)return;const v=prompt('Narxi (so‘m)',p.price);if(v===null)return;p.name=n.trim()||p.name;p.price=Math.max(0,Number(v)||0);save();renderProducts();showAdminTab('products')}
-function deleteProduct(id){if(!confirm('Mahsulot o‘chirilsinmi?'))return;data.products=data.products.filter(x=>x.id!==id);save();renderProducts();showAdminTab('products')}
-function changePassword(){const p=document.getElementById('newPassword').value;if(p.length<6)return alert('Parol kamida 6 ta belgidan iborat bo‘lsin');adminPassword=p;localStorage.setItem('chocoAdminPass',p);alert('Parol almashtirildi')}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function goTop(){window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('year').textContent=new Date().getFullYear();
-renderChoices();renderToppings();renderProducts();updatePrice();updateCartCount();selectChoco(selectedChoco);
+let state={base:'milk',shape:'round',fill:'none',size:'M',addons:[],rotation:-5,cart:[]};
+const price=()=>45000+(baseData.find(x=>x[0]===state.base)?.[3]||0)+(shapeData.find(x=>x[0]===state.shape)?.[3]||0)+(fillData.find(x=>x[0]===state.fill)?.[3]||0)+(state.size==='S'?-10000:state.size==='L'?15000:0)+state.addons.reduce((s,a)=>s+a.price,0);
+function money(n){return n.toLocaleString('uz-UZ')+' so‘m'}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='cart')renderCart();if(id==='admin')renderAdmin()}
+function makeChoices(id,data,selected,fn){document.getElementById(id).innerHTML=data.map(d=>`<button class="choice ${d[0]===selected?'selected':''}" onclick="${fn}('${d[0]}')"><span class="emoji">${d[2]}</span><small>${d[1]}</small></button>`).join('')}
+function selectBase(v){state.base=v;renderAll()}
+function selectShape(v){state.shape=v;renderAll()}
+function selectFill(v){state.fill=v;renderAll()}
+function renderAddons(group,btn){document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('addons').innerHTML=addonData[group].map(a=>`<button class="addon ${state.addons.some(x=>x.id===a[0])?'selected':''}" onclick="toggleAddon('${a[0]}','${a[1]}','${a[2]}',${a[3]})"><span class="emoji">${a[2]}</span><small>${a[1]}</small></button>`).join('')}
+function toggleAddon(id,name,emoji,cost){let i=state.addons.findIndex(a=>a.id===id);if(i>=0)state.addons.splice(i,1);else state.addons.push({id,name,emoji,price:cost});let active=document.querySelector('#tabs button.active');let group=active?.textContent.includes('Meva')?'fruit':active?.textContent.includes('Yong')?'nuts':active?.textContent.includes('bezak')?'drizzle':'crunch';renderAddons(group,active);renderPreview();renderTotal()}
+function renderPreview(){let c=document.getElementById('choco');c.className='choco '+(state.shape==='round'?'':state.shape);c.classList.toggle('white',state.base==='white');c.classList.toggle('dark',state.base==='dark');c.style.transform=`rotate(${state.rotation}deg)`;document.getElementById('toppings').innerHTML=state.addons.map((a,i)=>`<span class="topping" style="left:${18+(i*31)%65}%;top:${24+(i*37)%55}%">${a.emoji}</span>`).join('')}
+function renderTotal(){document.getElementById('total').textContent=money(price())}
+function renderAll(){makeChoices('bases',baseData,state.base,'selectBase');makeChoices('shapes',shapeData,state.shape,'selectShape');makeChoices('fillings',fillData,state.fill,'selectFill');renderPreview();renderTotal()}
+function setSize(v,btn){state.size=v;document.querySelectorAll('.sizes button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTotal()}
+function rotate(v){state.rotation=(state.rotation+v)%360;renderPreview()}
+function resetDesign(){state={...state,base:'milk',shape:'round',fill:'none',size:'M',addons:[],rotation:-5};document.querySelectorAll('.sizes button').forEach(b=>b.classList.toggle('active',b.textContent==='M'));renderAll();renderAddons('fruit',document.querySelector('#tabs button'))}
+function addToCart(){state.cart.push({name:`${baseData.find(x=>x[0]===state.base)[1]} · ${shapeData.find(x=>x[0]===state.shape)[1]}`,price:price(),detail:state.addons.map(a=>a.name).join(', ')});document.getElementById('cartCount').textContent=state.cart.length;alert('Shokolad savatga qo‘shildi!')}
+function renderCart(){let el=document.getElementById('cartItems');if(!state.cart.length){el.textContent='Hozircha savat bo‘sh.';document.getElementById('cartTotal').textContent='';return}el.innerHTML=state.cart.map((x,i)=>`<div class="cart-item"><div><b>${x.name}</b><div style="font-size:12px;color:#817970">${x.detail||'Qo‘shimchasiz'}</div></div><b>${money(x.price)}</b></div>`).join('');document.getElementById('cartTotal').textContent='Jami: '+money(state.cart.reduce((s,x)=>s+x.price,0))}
+let adminItems=[];
+function adminAdd(){let name=document.getElementById('newName').value.trim(),p=Number(document.getElementById('newPrice').value),type=document.getElementById('newType').value;if(!name||!p){alert('Nom va narxni kiriting');return}adminItems.push({name,price:p,type});localStorage.setItem('chocolabAdmin',JSON.stringify(adminItems));document.getElementById('newName').value='';document.getElementById('newPrice').value='';renderAdmin()}
+function renderAdmin(){try{adminItems=JSON.parse(localStorage.getItem('chocolabAdmin')||'[]')}catch(e){adminItems=[]}document.getElementById('adminList').innerHTML=adminItems.map((x,i)=>`<div class="cart-item"><span>${x.name} · ${x.type}</span><b>${money(x.price)}</b><button onclick="adminItems.splice(${i},1);localStorage.setItem('chocolabAdmin',JSON.stringify(adminItems));renderAdmin()">O‘chirish</button></div>`).join('')}
+function renderCatalog(){let products=[['🍫','Sutli shokolad','45 000 so‘m'],['🤎','Qora shokolad','48 000 so‘m'],['🤍','Oq shokolad','49 000 so‘m'],['💗','Yurakcha shokolad','50 000 so‘m'],['▰','Uzun shokolad','50 000 so‘m'],['▦','To‘rtburchak plitka','45 000 so‘m']];document.getElementById('catalogItems').innerHTML=products.map(p=>`<article class="catalog-card"><div class="catalog-img">${p[0]}</div><div><strong>${p[1]}</strong><small>${p[2]}</small><button onclick="showPage('builder',document.querySelector('.nav button'))">O‘zim yasayman</button></div></article>`).join('')}
+renderAll();renderAddons('fruit',document.querySelector('#tabs button'));renderCatalog();
 </script>
-</body>
-</html>
+</body></html>
