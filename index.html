@@ -3,474 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChocoLux — Premium Chocolate</title>
-
+<meta name="theme-color" content="#241006">
+<title>Chocolate — O‘zingizning shokoladingizni yarating</title>
 <style>
-:root {
-  --bg:#130d0a;
-  --panel:#211611;
-  --gold:#d8ad59;
-  --text:#fff4df;
-  --muted:#b9a58d;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-button{cursor:pointer;font:inherit}
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:17px 15px;
-  border-bottom:1px solid #493522;
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  z-index:10;
-}
-.logo{
-  font-family:Georgia,serif;
-  font-size:25px;
-  color:var(--gold);
-  font-weight:bold;
-}
-.header-buttons{display:flex;gap:7px}
-.btn{
-  border:1px solid var(--gold);
-  border-radius:20px;
-  padding:9px 12px;
-  color:var(--gold);
-  background:transparent;
-  font-size:12px;
-}
-main{max-width:480px;margin:auto;padding:15px}
-.hero{
-  border-radius:20px;
-  padding:28px 18px;
-  min-height:230px;
-  background:linear-gradient(135deg,#382216,#120b08);
-  border:1px solid #78552c;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.hero small{color:var(--gold);letter-spacing:3px}
-h1{
-  font-family:Georgia,serif;
-  font-size:36px;
-  line-height:1.1;
-  margin:13px 0;
-}
-.gold{color:var(--gold)}
-p{color:var(--muted);line-height:1.5}
-.section-title{
-  font-family:Georgia,serif;
-  font-size:25px;
-  margin:28px 0 15px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid #493522;
-  border-radius:17px;
-  padding:16px;
-  margin-bottom:15px;
-}
-.chocolate-preview{
-  height:190px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  perspective:600px;
-  overflow:hidden;
-}
-.bar{
-  width:220px;
-  height:125px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#5b2c18,#241008);
-  transform:rotateX(16deg) rotateZ(-8deg);
-  box-shadow:12px 18px 22px #0009,inset 0 3px 8px #ffffff35;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  grid-template-rows:repeat(2,1fr);
-  gap:5px;
-  padding:8px;
-}
-.piece{
-  border-radius:7px;
-  background:linear-gradient(145deg,#82472a,#3d1b0e);
-  box-shadow:inset 2px 2px 5px #ffffff25;
-}
-.options{display:flex;flex-wrap:wrap;gap:8px}
-.option{
-  padding:10px 12px;
-  border-radius:20px;
-  border:1px solid #76562f;
-  color:var(--text);
-  background:transparent;
-  font-size:13px;
-}
-.option.active{
-  background:var(--gold);
-  color:#241508;
-  border-color:var(--gold);
-}
-.price{
-  font-size:25px;
-  color:var(--gold);
-  font-weight:bold;
-  margin:15px 0;
-}
-.primary{
-  background:linear-gradient(135deg,#f0ce83,#b17a30);
-  color:#241508;
-  border:0;
-  border-radius:25px;
-  padding:14px 18px;
-  width:100%;
-  font-weight:bold;
-}
-.products{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.product{
-  background:var(--panel);
-  border:1px solid #493522;
-  border-radius:15px;
-  overflow:hidden;
-}
-.product img{
-  width:100%;
-  height:125px;
-  object-fit:cover;
-  display:block;
-}
-.product-info{padding:11px}
-.product-name{font-weight:bold;font-size:14px}
-.product-price{color:var(--gold);margin:9px 0}
-.product button{
-  width:100%;
-  padding:9px;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  background:transparent;
-  border-radius:18px;
-}
-.theme-row{display:flex;gap:8px;flex-wrap:wrap}
-.theme-row button{
-  flex:1;
-  min-width:90px;
-  border-radius:12px;
-  padding:11px 5px;
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--text);
-}
-.cart-line{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px 0;
-  border-bottom:1px solid #493522;
-}
-input,textarea{
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  border:1px solid #76562f;
-  border-radius:10px;
-  background:var(--bg);
-  color:var(--text);
-}
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-.modal{
-  position:fixed;
-  inset:0;
-  background:#000c;
-  z-index:30;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
-.modal-box{
-  width:100%;
-  max-width:400px;
-  background:var(--panel);
-  border:1px solid var(--gold);
-  border-radius:18px;
-  padding:20px;
-}
-.close{
-  float:right;
-  color:var(--gold);
-  background:none;
-  border:0;
-  font-size:22px;
-}
+:root{--bg:#160903;--panel:#2b1409;--panel2:#3a1d0e;--gold:#f5bd4b;--gold2:#ffe09a;--text:#fff7e9;--muted:#c9ad8d;--line:#70401e;--danger:#e75b4e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 15%,#57270e 0,#210e05 42%,#120702 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:#1a0a04ed;border-bottom:1px solid #70401e;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:12px;backdrop-filter:blur(12px)}
+.logo{font-family:Georgia,serif;font-size:clamp(22px,3vw,34px);font-style:italic;color:var(--gold);font-weight:bold}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav button,.ghost{background:transparent;color:var(--text);border:1px solid transparent;padding:10px 13px;border-radius:22px}.nav button:hover,.nav button.active{background:var(--gold);color:#281204}.goldbtn{border:0;background:linear-gradient(135deg,#ffe09a,#e8a82e);color:#291404;font-weight:800;padding:13px 20px;border-radius:24px;box-shadow:0 5px 18px #d98d2740}.goldbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}.wrap{max-width:1400px;margin:auto;padding:26px 3%}.hero{display:grid;grid-template-columns: minmax(310px,.88fr) minmax(380px,1.12fr);gap:22px;align-items:stretch}.intro h1{font: bold clamp(34px,5vw,64px)/.98 Georgia,serif;margin:0 0 10px}.intro h1 span{color:var(--gold)}.intro p{color:var(--muted);font-size:17px}.builder,.previewbox,.adminbox,.product{background:linear-gradient(145deg,#3b1d0d,#1c0b04);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px #0005}.builder{padding:17px;margin-top:18px}.step{margin:0 0 17px}.step h3{font-size:16px;margin:0 0 10px;color:var(--gold2)}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.choice{min-width:0;background:#4a2815;border:1px solid #75421f;border-radius:12px;color:white;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}.choice .emoji{font-size:28px;line-height:1.25}.choice.selected{border:2px solid var(--gold);background:#603411;box-shadow:0 0 15px #f2b94d50}.choice small{color:var(--gold2)}
+.previewbox{padding:18px;display:flex;flex-direction:column;min-height:610px;overflow:hidden}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.preview-head h2{margin:0;color:var(--gold2);font:26px Georgia,serif}.hint{font-size:12px;color:var(--muted)}.stage{position:relative;flex:1;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse,#7b3b17 0,#351606 48%,#1a0a03 78%);border-radius:16px;margin:14px 0}
+.choco-shadow{position:absolute;width:min(78%,470px);height:210px;top:56%;left:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-13deg);background:#0008;filter:blur(20px);border-radius:30px}
+.choco{position:relative;width:min(76%,450px);height:230px;transform:rotateX(52deg) rotateZ(-13deg);transform-style:preserve-3d;transition:background .25s,filter .25s; border-radius:20px;background:linear-gradient(145deg,#7b3217,#351006 70%);box-shadow:inset 0 5px 8px #ffffff33,inset 0 -13px 15px #0008,0 24px 0 #210900,0 33px 30px #0009;border:3px solid #a85c2c}
+.choco:before{content:"";position:absolute;inset:8px;border-radius:13px;background:repeating-linear-gradient(0deg,transparent 0 51px,#17070066 52px 56px),repeating-linear-gradient(90deg,transparent 0 51px,#17070066 52px 56px);border:1px solid #d18b4b55}
+.choco:after{content:"";position:absolute;inset:0;border-radius:17px;background:linear-gradient(120deg,#fff3 0%,transparent 24%,transparent 72%,#0004 100%);pointer-events:none}
+.choco.milk{background:linear-gradient(145deg,#c77a3d,#713313 70%);border-color:#e6a15c}.choco.white{background:linear-gradient(145deg,#fff0c4,#c99d57 70%);border-color:#fff0c4}.choco.ruby{background:linear-gradient(145deg,#ed8b9b,#8d2943 70%);border-color:#ffb2bd}
+.topping{position:absolute;z-index:3;transform:translate(-50%,-50%) rotateZ(13deg) rotateX(-52deg);font-size:34px;line-height:1;cursor:grab;touch-action:none;filter:drop-shadow(2px 4px 2px #0009);user-select:none}.topping:active{cursor:grabbing}.topping.dragging{filter:drop-shadow(0 0 8px var(--gold))}.stage-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.stage-tools button{background:#351909;color:var(--gold2);border:1px solid var(--line);border-radius:18px;padding:8px 12px}.stage-tools button.active{background:var(--gold);color:#291404}.orderbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.price{font-size:clamp(22px,3vw,32px);color:var(--gold);font-weight:800}.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#321707;color:var(--gold);font-size:20px}
+.section-title{font:30px Georgia,serif;color:var(--gold2);margin:36px 0 15px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{padding:15px}.product .pic{font-size:54px;text-align:center;padding:18px;background:#4a2815;border-radius:14px}.product h3{margin:12px 0 5px}.product p{color:var(--gold);font-weight:bold}.product button{width:100%}
+.adminbox{padding:18px;margin-top:25px;display:none}.adminbox.show{display:block}.adminhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}.adminnav{display:flex;flex-direction:column;gap:8px}.adminnav button{background:#3b1d0d;border:1px solid var(--line);color:white;padding:12px;text-align:left;border-radius:10px}.admincontent{min-width:0}.admincontent h3{color:var(--gold2)}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #69401f;text-align:left}.admin-table input{width:110px;max-width:100%;background:#1c0d06;color:white;border:1px solid var(--line);border-radius:7px;padding:8px}.admin-table button{padding:7px 10px;border-radius:8px;border:0}.admin-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-form input,.admin-form select{background:#1c0d06;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:120px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}.modal.show{display:flex}.modalcard{width:min(420px,100%);background:#2a1308;border:1px solid var(--gold);border-radius:18px;padding:22px}.modalcard input{width:100%;padding:12px;background:#160903;border:1px solid var(--line);border-radius:9px;color:white;margin:10px 0}.cartlist{max-height:45vh;overflow:auto}.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{padding:30px;text-align:center;color:var(--muted);border-top:1px solid #593018;margin-top:35px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.previewbox{min-height:570px}.products{grid-template-columns:repeat(2,1fr)}.nav button{padding:8px}.admin-grid{grid-template-columns:1fr}.adminnav{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{padding:10px 3%;flex-wrap:wrap}.logo{font-size:24px}.nav{width:100%;justify-content:space-between;order:3}.nav button{font-size:12px;padding:7px 9px}.wrap{padding:18px 3%}.intro h1{font-size:39px}.builder{padding:12px}.choices{gap:6px}.choice{font-size:11px;padding:7px 2px}.choice .emoji{font-size:25px}.previewbox{padding:11px;min-height:500px}.stage{min-height:340px}.choco{height:175px}.topping{font-size:28px}.orderbar{align-items:flex-start}.orderbar .goldbtn{width:100%}.products{gap:9px}.product{padding:9px}.product .pic{font-size:40px}.admin-table{font-size:12px}.admin-table th,.admin-table td{padding:6px}.admin-table input{width:78px}.section-title{font-size:25px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">ChocoLux</div>
-  <div class="header-buttons">
-    <button class="btn" onclick="openAdmin()">Admin</button>
-    <button class="btn" onclick="showCart()">🛒 <span id="cartCount">0</span></button>
-  </div>
+<header class="topbar">
+  <div class="logo">🍃 Chocolate</div>
+  <nav class="nav">
+    <button class="active" onclick="goTop()">Bosh sahifa</button>
+    <button onclick="document.getElementById('catalog').scrollIntoView()">Katalog</button>
+    <button onclick="document.getElementById('builder').scrollIntoView()">Yaratish</button>
+    <button onclick="openCart()">🛒 Savat <span id="cartCount">0</span></button>
+    <button onclick="adminEntry()">♛ Admin</button>
+  </nav>
 </header>
-
-<main>
-
-<section class="hero">
-  <small>PREMIUM CHOCOLATE</small>
-  <h1>Shirinlikning<br><span class="gold">oltin ta'mi</span></h1>
-  <p>O‘zingiz yoqtirgan shokoladni yarating.</p>
-  <button class="primary" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">
-    Shokolad yaratish
-  </button>
-</section>
-
-<h2 class="section-title" id="builder">O‘z shokoladingizni yarating</h2>
-
-<section class="card">
-  <div class="chocolate-preview">
-    <div class="bar" id="chocolateBar">
-      <div class="piece"></div><div class="piece"></div>
-      <div class="piece"></div><div class="piece"></div>
-      <div class="piece"></div><div class="piece"></div>
-      <div class="piece"></div><div class="piece"></div>
-    </div>
+<main class="wrap">
+ <section class="hero">
+  <div class="leftcol">
+   <div class="intro"><h1>O‘zingizning <span>shokoladingizni</span> yarating</h1><p>Sevimli ta’m, o‘z tanlovingiz!</p></div>
+   <div class="builder" id="builder">
+    <div class="step"><h3>1. Shokolad turini tanlang</h3><div class="choices" id="chocoChoices"></div></div>
+    <div class="step"><h3>2. Mevalar qo‘shing</h3><div class="choices" id="fruitChoices"></div></div>
+    <div class="step"><h3>3. Yong‘oqlar qo‘shing</h3><div class="choices" id="nutChoices"></div></div>
+    <div class="step"><h3>4. Qo‘shimchalar</h3><div class="choices" id="extraChoices"></div></div>
+    <p class="hint">Qo‘shilgan bezakni shokolad ustida barmoq bilan ushlab, istalgan joyga suring. Birini tanlab, “Olib tashlash” tugmasini ham bosishingiz mumkin.</p>
+   </div>
   </div>
-
-  <h3>1. Shokolad turini tanlang</h3>
-  <div class="options" id="types">
-    <button class="option active" onclick="chooseType(this,'Qora',35000,'#4b2415')">🍫 Qora</button>
-    <button class="option" onclick="chooseType(this,'Sutli',35000,'#95603a')">🥛 Sutli</button>
-    <button class="option" onclick="chooseType(this,'Oq',38000,'#e7d6ae')">🤍 Oq</button>
-    <button class="option" onclick="chooseType(this,'Pushti',40000,'#d9879b')">🌸 Pushti</button>
+  <div class="previewbox">
+   <div class="preview-head"><h2>3D shokolad ustaxonasi</h2><span class="hint">Jonli ko‘rinish</span></div>
+   <div class="stage" id="stage">
+    <div class="choco-shadow"></div><div class="choco" id="choco"></div>
+   </div>
+   <div class="stage-tools">
+    <button onclick="rotateChoco(-12)">↶ Aylantirish</button><button onclick="rotateChoco(12)">↷ Aylantirish</button><button onclick="removeSelected()">✕ Olib tashlash</button><button onclick="clearToppings()">Tozalash</button>
+   </div>
+   <div class="orderbar" style="margin-top:15px">
+    <div><div class="hint">Miqdor</div><div class="qty"><button onclick="changeQty(-1)">−</button><b id="qty">1</b><button onclick="changeQty(1)">+</button></div></div>
+    <div class="price" id="totalPrice">35 000 so‘m</div>
+    <button class="goldbtn" onclick="addToCart()">🛒 Savatga qo‘shish</button>
+   </div>
   </div>
-
-  <h3>2. Qo‘shimchalarni tanlang</h3>
-  <div class="options" id="toppings">
-    <button class="option" onclick="toggleTopping(this,'Pista',5000)">💚 Pista +5 000</button>
-    <button class="option" onclick="toggleTopping(this,'Bodom',4000)">🌰 Bodom +4 000</button>
-    <button class="option" onclick="toggleTopping(this,'Qulupnay',6000)">🍓 Qulupnay +6 000</button>
-    <button class="option" onclick="toggleTopping(this,'Karamel',5000)">🍯 Karamel +5 000</button>
-    <button class="option" onclick="toggleTopping(this,'Kokos',3000)">🥥 Kokos +3 000</button>
-    <button class="option" onclick="toggleTopping(this,'Oltin',10000)">✨ Oltin bezak +10 000</button>
+ </section>
+ <section id="catalog"><h2 class="section-title">Tayyor shokoladlar</h2><div class="products" id="products"></div></section>
+ <section class="adminbox" id="adminBox">
+  <div class="adminhead"><h2 style="color:var(--gold)">♛ Admin boshqaruv paneli</h2><button class="ghost" onclick="adminLogout()">Chiqish</button></div>
+  <div class="admin-grid">
+   <aside class="adminnav"><button onclick="showAdminTab('prices')">💰 Narxlarni boshqarish</button><button onclick="showAdminTab('products')">🍫 Katalog mahsulotlari</button><button onclick="showAdminTab('ingredients')">🍓 Meva va qo‘shimcha qo‘shish</button><button onclick="showAdminTab('orders')">📦 Buyurtmalar</button><button onclick="showAdminTab('password')">🔐 Parolni almashtirish</button></aside>
+   <div class="admincontent" id="adminContent"></div>
   </div>
-
-  <div class="price" id="customPrice">35 000 so‘m</div>
-  <button class="primary" onclick="addCustomChocolate()">Savatchaga qo‘shish</button>
-</section>
-
-<h2 class="section-title">Bizning shokoladlar</h2>
-<div class="products" id="products"></div>
-
-<h2 class="section-title">Dizayn mavzusi</h2>
-<section class="card">
-  <p>Sayt rangini tanlang:</p>
-  <div class="theme-row">
-    <button onclick="setTheme('dark')">🤎 Qora-oltin</button>
-    <button onclick="setTheme('white')">🤍 Oq-oltin</button>
-    <button onclick="setTheme('wine')">🍷 Bordo-oltin</button>
-  </div>
-</section>
-
-<section class="card" id="cartSection" style="display:none">
-  <h2>Savatcha</h2>
-  <div id="cartItems"></div>
-  <div class="price" id="cartTotal">0 so‘m</div>
-  <h3>Buyurtma ma'lumotlari</h3>
-  <input id="customerName" placeholder="Ismingiz">
-  <input id="customerPhone" placeholder="+998 telefon raqam" type="tel">
-  <textarea id="customerAddress" placeholder="Manzilingiz"></textarea>
-  <button class="primary" onclick="placeOrder()">Buyurtmani yuborish</button>
-  <p id="orderMessage"></p>
-</section>
-
+ </section>
 </main>
+<footer>© <span id="year"></span> Chocolate. Har bir lazzatda baxt!</footer>
 
-<footer>© 2026 ChocoLux — Premium Chocolate</footer>
-
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeAdmin()">×</button>
-    <h2 class="gold">Admin kirish</h2>
-    <input id="adminUser" placeholder="Login">
-    <input id="adminPass" type="password" placeholder="Parol">
-    <button class="primary" onclick="loginAdmin()">Kirish</button>
-    <p id="adminMessage"></p>
-  </div>
-</div>
+<div class="modal" id="loginModal"><div class="modalcard"><h2 style="color:var(--gold)">Admin kirish</h2><p class="hint">Admin parolini kiriting.</p><input id="adminPass" type="password" placeholder="Parol"><p class="hint" id="loginError"></p><button class="goldbtn" onclick="loginAdmin()">Kirish</button> <button class="ghost" onclick="closeModal('loginModal')">Bekor qilish</button></div></div>
+<div class="modal" id="cartModal"><div class="modalcard"><h2 style="color:var(--gold)">Savat</h2><div class="cartlist" id="cartItems"></div><h3 id="cartTotal"></h3><input id="customerName" placeholder="Ismingiz"><input id="customerPhone" placeholder="Telefon raqamingiz"><button class="goldbtn" onclick="placeOrder()">Buyurtma berish</button> <button class="ghost" onclick="closeModal('cartModal')">Yopish</button></div></div>
 
 <script>
-let basePrice=35000;
-let chocolateType="Qora";
-let chocolateColor="#4b2415";
-let toppings=[];
-let cart=[];
-
-let products=[
- {name:"Premium qora shokolad",price:45000,img:"https://images.unsplash.com/photo-1548907040-4d42f0a5b0c7?w=500"},
- {name:"Sutli shokolad",price:40000,img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"},
- {name:"Pista shokolad",price:55000,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"},
- {name:"Oq shokolad",price:42000,img:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500"}
-];
-
-function money(n){
- return n.toLocaleString("uz-UZ")+" so‘m";
-}
-
-function chooseType(btn,name,price,color){
- document.querySelectorAll("#types .option").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");
- chocolateType=name;
- basePrice=price;
- chocolateColor=color;
- document.querySelectorAll(".piece").forEach(x=>x.style.background=color);
- updatePrice();
-}
-
-function toggleTopping(btn,name,price){
- btn.classList.toggle("active");
- if(toppings.some(x=>x.name===name)){
-  toppings=toppings.filter(x=>x.name!==name);
- }else{
-  toppings.push({name,price});
- }
- updatePrice();
-}
-
-function updatePrice(){
- let total=basePrice+toppings.reduce((s,x)=>s+x.price,0);
- document.getElementById("customPrice").textContent=money(total);
-}
-
-function addCustomChocolate(){
- let total=basePrice+toppings.reduce((s,x)=>s+x.price,0);
- cart.push({
-  name:chocolateType+" shokolad ("+toppings.map(x=>x.name).join(", ")+")",
-  price:total
+const defaultData={
+ ingredients:[
+  {id:'dark',name:'Qora shokolad',group:'choco',emoji:'🍫',price:35000,color:'dark'},
+  {id:'milk',name:'Sutli shokolad',group:'choco',emoji:'🍫',price:37000,color:'milk'},
+  {id:'white',name:'Oq shokolad',group:'choco',emoji:'🤍',price:38000,color:'white'},
+  {id:'ruby',name:'Ruby shokolad',group:'choco',emoji:'🍓',price:42000,color:'ruby'},
+  {id:'strawberry',name:'Qulupnay',group:'fruit',emoji:'🍓',price:4000},
+  {id:'blueberry',name:'Ko‘k meva',group:'fruit',emoji:'🫐',price:4500},
+  {id:'banana',name:'Banan',group:'fruit',emoji:'🍌',price:3000},
+  {id:'raspberry',name:'Malina',group:'fruit',emoji:'🍒',price:4000},
+  {id:'almond',name:'Bodom',group:'nut',emoji:'🌰',price:3000},
+  {id:'walnut',name:'Yong‘oq',group:'nut',emoji:'🥜',price:3000},
+  {id:'pistachio',name:'Pista',group:'nut',emoji:'🫒',price:3500},
+  {id:'cashew',name:'Keshyu',group:'nut',emoji:'🥜',price:4000},
+  {id:'caramel',name:'Karamel',group:'extra',emoji:'🟫',price:2500},
+  {id:'marshmallow',name:'Marshmallow',group:'extra',emoji:'⬜',price:2500},
+  {id:'cookie',name:'Pechenye',group:'extra',emoji:'🍪',price:3000},
+  {id:'coconut',name:'Kokos',group:'extra',emoji:'🥥',price:2500}
+ ],
+ products:[
+  {id:1,name:'Classic Dark',price:35000,emoji:'🍫'},
+  {id:2,name:'Berry Delight',price:42000,emoji:'🍓'},
+  {id:3,name:'Nut Paradise',price:46000,emoji:'🥜'},
+  {id:4,name:'White Fantasy',price:40000,emoji:'🤍'}
+ ]
+};
+let data=JSON.parse(localStorage.getItem('chocoData')||'null')||defaultData;
+let cart=JSON.parse(localStorage.getItem('chocoCart')||'[]');
+let selectedChoco='dark',qty=1,selectedTopping=null,placed=[],rotation=-13,admin=false,adminPassword=localStorage.getItem('chocoAdminPass')||'choco2026';
+const money=n=>Math.round(n).toLocaleString('uz-UZ')+' so‘m';
+const save=()=>localStorage.setItem('chocoData',JSON.stringify(data));
+const ingredient=id=>data.ingredients.find(x=>x.id===id);
+function renderChoices(){
+ const groups={choco:'chocoChoices',fruit:'fruitChoices',nut:'nutChoices',extra:'extraChoices'};
+ Object.entries(groups).forEach(([group,elid])=>{
+  document.getElementById(elid).innerHTML=data.ingredients.filter(x=>x.group===group).map(x=>{
+   const chosen=group==='choco'?selectedChoco===x.id:placed.some(p=>p.id===x.id);
+   return `<button class="choice ${chosen?'selected':''}" onclick="${group==='choco'?`selectChoco('${x.id}')`:`addTopping('${x.id}')`}"><span class="emoji">${x.emoji}</span><span>${x.name}</span><small>${group==='choco'?money(x.price):'+'+money(x.price)}</small></button>`;
+  }).join('');
  });
- updateCart();
- alert("Shokolad savatchaga qo‘shildi!");
 }
-
-function renderProducts(){
- let html="";
- products.forEach((p,i)=>{
-  html+=`
-   <div class="product">
-    <img src="${p.img}" alt="${p.name}">
-    <div class="product-info">
-     <div class="product-name">${p.name}</div>
-     <div class="product-price">${money(p.price)}</div>
-     <button onclick="addProduct(${i})">Savatchaga qo‘shish</button>
-    </div>
-   </div>`;
+function selectChoco(id){selectedChoco=id;document.getElementById('choco').className='choco '+(ingredient(id)?.color||'dark');updatePrice();renderChoices()}
+function addTopping(id){
+ const item=ingredient(id);if(!item)return;
+ const index=placed.length;placed.push({id,uid:Date.now()+Math.random(),x:20+(index%4)*19,y:24+(Math.floor(index/4)%3)*22});
+ renderToppings();renderChoices();updatePrice();
+}
+function renderToppings(){
+ const choco=document.getElementById('choco');choco.querySelectorAll('.topping').forEach(e=>e.remove());
+ placed.forEach(p=>{
+  const item=ingredient(p.id);if(!item)return;
+  const el=document.createElement('div');el.className='topping'+(selectedTopping===p.uid?' dragging':'');el.textContent=item.emoji;el.style.left=p.x+'%';el.style.top=p.y+'%';el.dataset.uid=p.uid;
+  el.addEventListener('pointerdown',startDrag);el.addEventListener('click',e=>{e.stopPropagation();selectedTopping=p.uid;renderToppings()});
+  choco.appendChild(el);
  });
- document.getElementById("products").innerHTML=html;
 }
-
-function addProduct(i){
- cart.push({...products[i]});
- updateCart();
- alert("Mahsulot savatchaga qo‘shildi!");
+let drag=null;
+function startDrag(e){
+ e.preventDefault();e.stopPropagation();const el=e.currentTarget;selectedTopping=Number(el.dataset.uid)||el.dataset.uid;
+ const p=placed.find(x=>String(x.uid)===String(el.dataset.uid));if(!p)return;
+ drag={el,p};el.setPointerCapture(e.pointerId);el.classList.add('dragging');
+ el.addEventListener('pointermove',moveDrag);el.addEventListener('pointerup',endDrag,{once:true});el.addEventListener('pointercancel',endDrag,{once:true});
 }
+function moveDrag(e){if(!drag)return;const r=document.getElementById('choco').getBoundingClientRect();drag.p.x=Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100));drag.p.y=Math.max(5,Math.min(95,(e.clientY-r.top)/r.height*100));drag.el.style.left=drag.p.x+'%';drag.el.style.top=drag.p.y+'%'}
+function endDrag(){if(drag){drag.el.classList.remove('dragging');drag.el.removeEventListener('pointermove',moveDrag);drag=null}}
+function removeSelected(){if(selectedTopping!==null){placed=placed.filter(p=>String(p.uid)!==String(selectedTopping));selectedTopping=null;renderToppings();renderChoices();updatePrice()}}
+function clearToppings(){placed=[];selectedTopping=null;renderToppings();renderChoices();updatePrice()}
+function rotateChoco(n){rotation+=n;document.getElementById('choco').style.transform=`rotateX(52deg) rotateZ(${rotation}deg)`}
+function changeQty(n){qty=Math.max(1,Math.min(30,qty+n));document.getElementById('qty').textContent=qty;updatePrice()}
+function currentPrice(){return (ingredient(selectedChoco)?.price||35000)+placed.reduce((s,p)=>s+(ingredient(p.id)?.price||0),0)}
+function updatePrice(){document.getElementById('totalPrice').textContent=money(currentPrice()*qty)}
+function addToCart(){const item={name:(ingredient(selectedChoco)?.name||'Shokolad')+' + '+placed.map(p=>ingredient(p.id)?.name).filter(Boolean).join(', '),price:currentPrice(),qty,details:placed.map(p=>p.id)};cart.push(item);localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();alert('Shokolad savatga qo‘shildi!')}
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function openCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><span>${x.name}<br><small>${x.qty} dona</small></span><b>${money(x.price*x.qty)}</b><button onclick="removeCart(${i})">✕</button></div>`).join(''):'Savat hozircha bo‘sh';document.getElementById('cartTotal').textContent='Jami: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0));document.getElementById('cartModal').classList.add('show')}
+function removeCart(i){cart.splice(i,1);localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();openCart()}
+function placeOrder(){if(!cart.length){alert('Savat bo‘sh');return}const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim();if(!name||!phone){alert('Ism va telefon raqamini kiriting');return}let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');orders.push({name,phone,items:cart,total:cart.reduce((s,x)=>s+x.price*x.qty,0),date:new Date().toLocaleString('uz-UZ')});localStorage.setItem('chocoOrders',JSON.stringify(orders));cart=[];localStorage.setItem('chocoCart','[]');updateCartCount();closeModal('cartModal');alert('Buyurtmangiz qabul qilindi!')}
 
-function updateCart(){
- document.getElementById("cartCount").textContent=cart.length;
- let html="",total=0;
- cart.forEach((p,i)=>{
-  total+=p.price;
-  html+=`<div class="cart-line">
-   <span>${p.name}</span>
-   <span>${money(p.price)}
-   <button onclick="removeItem(${i})">✕</button></span>
-  </div>`;
- });
- document.getElementById("cartItems").innerHTML=html||"Savatcha bo‘sh";
- document.getElementById("cartTotal").textContent=money(total);
+function renderProducts(){document.getElementById('products').innerHTML=data.products.map(p=>`<article class="product"><div class="pic">${p.emoji||'🍫'}</div><h3>${p.name}</h3><p>${money(p.price)}</p><button class="goldbtn" onclick="quickAdd(${p.id})">Savatga qo‘shish</button></article>`).join('')}
+function quickAdd(id){const p=data.products.find(x=>x.id===id);if(!p)return;cart.push({name:p.name,price:p.price,qty:1});localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();alert('Savatga qo‘shildi')}
+function adminEntry(){if(admin){document.getElementById('adminBox').classList.add('show');document.getElementById('adminBox').scrollIntoView();return}document.getElementById('loginModal').classList.add('show')}
+function loginAdmin(){if(document.getElementById('adminPass').value===adminPassword){admin=true;closeModal('loginModal');document.getElementById('adminBox').classList.add('show');showAdminTab('prices');document.getElementById('adminBox').scrollIntoView()}else document.getElementById('loginError').textContent='Parol noto‘g‘ri'}
+function adminLogout(){admin=false;document.getElementById('adminBox').classList.remove('show')}
+function showAdminTab(tab){
+ if(!admin)return;const box=document.getElementById('adminContent');
+ if(tab==='prices'){box.innerHTML='<h3>Mahsulot va qo‘shimchalar narxi</h3><table class="admin-table"><thead><tr><th>Nomi</th><th>Narxi (so‘m)</th><th>Saqlash</th></tr></thead><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td><input type="number" min="0" id="price-${x.id}" value="${x.price}"></td><td><button class="goldbtn" onclick="saveIngredientPrice('${x.id}')">Saqlash</button></td></tr>`).join('')+'</tbody></table>'}
+ if(tab==='products'){box.innerHTML='<h3>Katalog mahsulotlari</h3><div class="admin-form"><input id="newName" placeholder="Mahsulot nomi"><input id="newPrice" type="number" placeholder="Narxi"><input id="newEmoji" placeholder="Emoji" value="🍫"><button class="goldbtn" onclick="addProduct()">+ Qo‘shish</button></div><table class="admin-table"><tbody>'+data.products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${money(p.price)}</td><td><button onclick="editProduct(${p.id})">Tahrirlash</button> <button onclick="deleteProduct(${p.id})">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
+ if(tab==='ingredients'){box.innerHTML='<h3>Yangi meva yoki qo‘shimcha qo‘shish</h3><div class="admin-form"><input id="ingredientName" placeholder="Nomi (masalan, Mango)"><input id="ingredientEmoji" placeholder="Emoji" value="🥭"><select id="ingredientGroup"><option value="fruit">Meva</option><option value="nut">Yong‘oq</option><option value="extra">Qo‘shimcha</option><option value="choco">Shokolad turi</option></select><input id="ingredientPrice" type="number" min="0" placeholder="Narxi (so‘m)"><button class="goldbtn" onclick="addIngredient()">+ Katalogga qo‘shish</button></div><h3>Mavjud meva va qo‘shimchalar</h3><table class="admin-table"><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td>${x.group==='fruit'?'Meva':x.group==='nut'?'Yong‘oq':x.group==='extra'?'Qo‘shimcha':'Shokolad'}</td><td>${money(x.price)}</td><td><button onclick="deleteIngredient('${x.id}')">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
+ if(tab==='orders'){let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');box.innerHTML='<h3>Mijoz buyurtmalari</h3>'+(orders.length?orders.slice().reverse().map(o=>`<div class="product" style="margin:8px 0"><b>${o.name}</b> · ${o.phone}<p>${o.date}</p><p>${o.items.map(i=>i.name+' × '+i.qty).join('<br>')}</p><strong>${money(o.total)}</strong></div>`).join(''):'Hozircha buyurtma yo‘q')}
+ if(tab==='password'){box.innerHTML='<h3>Admin parolini almashtirish</h3><div class="admin-form"><input id="newPassword" type="password" placeholder="Yangi parol"><button class="goldbtn" onclick="changePassword()">Saqlash</button></div><p class="hint">Dastlabki parol: choco2026. Birinchi kirishda uni almashtiring.</p>'}
 }
-
-function removeItem(i){
- cart.splice(i,1);
- updateCart();
+function addIngredient(){
+ const name=document.getElementById('ingredientName').value.trim();
+ const emoji=document.getElementById('ingredientEmoji').value.trim()||'🍫';
+ const group=document.getElementById('ingredientGroup').value;
+ const price=Number(document.getElementById('ingredientPrice').value);
+ if(!name||!Number.isFinite(price)||price<0)return alert('Nom va narxni to‘g‘ri kiriting');
+ const id='custom_'+Date.now();
+ data.ingredients.push({id,name,emoji,group,price});
+ save();renderChoices();updatePrice();showAdminTab('ingredients');
+ alert('Yangi mahsulot katalogga qo‘shildi');
 }
-
-function showCart(){
- let s=document.getElementById("cartSection");
- s.style.display="block";
- s.scrollIntoView({behavior:"smooth"});
+function deleteIngredient(id){
+ if(['dark','milk','white','ruby'].includes(id))return alert('Asosiy shokolad turlarini bu yerdan o‘chira olmaysiz.');
+ if(!confirm('Bu mahsulotni katalogdan o‘chirasizmi?'))return;
+ data.ingredients=data.ingredients.filter(x=>x.id!==id);placed=placed.filter(x=>x.id!==id);
+ if(selectedChoco===id)selectedChoco='dark';save();renderChoices();renderToppings();updatePrice();showAdminTab('ingredients');
 }
-
-function placeOrder(){
- let name=document.getElementById("customerName").value.trim();
- let phone=document.getElementById("customerPhone").value.trim();
- let address=document.getElementById("customerAddress").value.trim();
-
- if(!cart.length){alert("Savatcha bo‘sh!");return}
- if(!name||!phone||!address){alert("Barcha ma'lumotlarni kiriting!");return}
-
- document.getElementById("orderMessage").textContent=
- "Buyurtma ma'lumotlari tayyorlandi. Telegramga yuborish uchun server ulanishi kerak.";
-}
-
-function setTheme(theme){
- if(theme==="white"){
-  document.documentElement.style.setProperty("--bg","#f7f1e7");
-  document.documentElement.style.setProperty("--panel","#fffaf1");
-  document.documentElement.style.setProperty("--text","#35251b");
-  document.documentElement.style.setProperty("--muted","#786858");
- }else if(theme==="wine"){
-  document.documentElement.style.setProperty("--bg","#260d19");
-  document.documentElement.style.setProperty("--panel","#3a1727");
-  document.documentElement.style.setProperty("--text","#fff0e9");
-  document.documentElement.style.setProperty("--muted","#d0aeb8");
- }else{
-  document.documentElement.style.setProperty("--bg","#130d0a");
-  document.documentElement.style.setProperty("--panel","#211611");
-  document.documentElement.style.setProperty("--text","#fff4df");
-  document.documentElement.style.setProperty("--muted","#b9a58d");
- }
- localStorage.setItem("chocoluxTheme",theme);
-}
-
-function openAdmin(){
- document.getElementById("adminModal").style.display="flex";
-}
-function closeAdmin(){
- document.getElementById("adminModal").style.display="none";
-}
-function loginAdmin(){
- let u=document.getElementById("adminUser").value;
- let p=document.getElementById("adminPass").value;
- if(u==="admin"&&p==="Choco123"){
-  document.getElementById("adminMessage").textContent=
-   "Demo kirish muvaffaqiyatli. Haqiqiy admin paneli uchun xavfsiz server kerak.";
- }else{
-  document.getElementById("adminMessage").textContent="Login yoki parol noto‘g‘ri.";
- }
-}
-
-renderProducts();
-updateCart();
-setTheme(localStorage.getItem("chocoluxTheme")||"dark");
+function saveIngredientPrice(id){const v=Number(document.getElementById('price-'+id).value);if(!Number.isFinite(v)||v<0)return alert('Narxni to‘g‘ri kiriting');ingredient(id).price=v;save();renderChoices();updatePrice();showAdminTab('prices');alert('Narx saqlandi')}
+function addProduct(){const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),emoji=document.getElementById('newEmoji').value||'🍫';if(!name||price<0||!Number.isFinite(price))return alert('Nom va narxni to‘g‘ri kiriting');data.products.push({id:Date.now(),name,price,emoji});save();renderProducts();showAdminTab('products')}
+function editProduct(id){const p=data.products.find(x=>x.id===id);const n=prompt('Mahsulot nomi',p.name);if(n===null)return;const v=prompt('Narxi (so‘m)',p.price);if(v===null)return;p.name=n.trim()||p.name;p.price=Math.max(0,Number(v)||0);save();renderProducts();showAdminTab('products')}
+function deleteProduct(id){if(!confirm('Mahsulot o‘chirilsinmi?'))return;data.products=data.products.filter(x=>x.id!==id);save();renderProducts();showAdminTab('products')}
+function changePassword(){const p=document.getElementById('newPassword').value;if(p.length<6)return alert('Parol kamida 6 ta belgidan iborat bo‘lsin');adminPassword=p;localStorage.setItem('chocoAdminPass',p);alert('Parol almashtirildi')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function goTop(){window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('year').textContent=new Date().getFullYear();
+renderChoices();renderToppings();renderProducts();updatePrice();updateCartCount();selectChoco(selectedChoco);
 </script>
-
 </body>
 </html>
