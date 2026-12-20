@@ -3,163 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChocoLux | Premium Chocolate</title>
+<title>ChocoLux — Premium Chocolate</title>
 
 <style>
-:root{
- --bg:#100b08;
- --panel:#1d1410;
- --panel2:#291b14;
- --gold:#d6ad61;
- --gold2:#f5d99c;
- --white:#fff8ef;
- --muted:#c2ad98;
- --line:rgba(214,173,97,.25);
+:root {
+  --bg:#130d0a;
+  --panel:#211611;
+  --gold:#d8ad59;
+  --text:#fff4df;
+  --muted:#b9a58d;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 body{
- background:var(--bg);
- color:var(--white);
- font-family:Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;font:inherit}
 header{
- position:sticky;top:0;z-index:10;
- background:rgba(16,11,8,.97);
- border-bottom:1px solid var(--line);
- padding:15px 5%;
- display:flex;align-items:center;
- justify-content:space-between;gap:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 15px;
+  border-bottom:1px solid #493522;
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:10;
 }
-.logo{font-size:27px;font-weight:bold;color:var(--gold)}
-.logo span{color:white}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.gold-btn{
- border:0;
- background:linear-gradient(135deg,#f5d99c,#b78337);
- color:#21150c;padding:12px 21px;
- border-radius:25px;font-weight:bold;
+.logo{
+  font-family:Georgia,serif;
+  font-size:25px;
+  color:var(--gold);
+  font-weight:bold;
 }
-.cart-button{position:relative}
-.cart-count{
- position:absolute;top:-8px;right:-8px;
- background:white;color:#21150c;
- border-radius:50%;min-width:20px;height:20px;
- text-align:center;font-size:12px;padding:3px;
+.header-buttons{display:flex;gap:7px}
+.btn{
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:9px 12px;
+  color:var(--gold);
+  background:transparent;
+  font-size:12px;
 }
+main{max-width:480px;margin:auto;padding:15px}
 .hero{
- min-height:540px;padding:65px 7%;
- display:grid;grid-template-columns:1fr 1fr;
- align-items:center;gap:35px;
- background:
- linear-gradient(90deg,rgba(16,11,8,.97),rgba(16,11,8,.5)),
- url('https://images.unsplash.com/photo-1548907040-4d42e3c4b4a4?auto=format&fit=crop&w=1500&q=85') center/cover;
+  border-radius:20px;
+  padding:28px 18px;
+  min-height:230px;
+  background:linear-gradient(135deg,#382216,#120b08);
+  border:1px solid #78552c;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
-.tag{color:var(--gold);letter-spacing:4px;font-size:12px}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:20px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);line-height:1.8;max-width:490px;margin-bottom:25px}
-.hero-image{
- width:100%;max-width:480px;height:390px;
- object-fit:cover;border-radius:18px;
- border:1px solid var(--line);
- box-shadow:0 20px 60px #000;
+.hero small{color:var(--gold);letter-spacing:3px}
+h1{
+  font-family:Georgia,serif;
+  font-size:36px;
+  line-height:1.1;
+  margin:13px 0;
 }
-section{padding:65px 6%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:34px;color:var(--gold2);margin-bottom:10px}
-.section-title p{color:var(--muted)}
+.gold{color:var(--gold)}
+p{color:var(--muted);line-height:1.5}
+.section-title{
+  font-family:Georgia,serif;
+  font-size:25px;
+  margin:28px 0 15px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid #493522;
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:15px;
+}
+.chocolate-preview{
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:600px;
+  overflow:hidden;
+}
+.bar{
+  width:220px;
+  height:125px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#5b2c18,#241008);
+  transform:rotateX(16deg) rotateZ(-8deg);
+  box-shadow:12px 18px 22px #0009,inset 0 3px 8px #ffffff35;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:5px;
+  padding:8px;
+}
+.piece{
+  border-radius:7px;
+  background:linear-gradient(145deg,#82472a,#3d1b0e);
+  box-shadow:inset 2px 2px 5px #ffffff25;
+}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.option{
+  padding:10px 12px;
+  border-radius:20px;
+  border:1px solid #76562f;
+  color:var(--text);
+  background:transparent;
+  font-size:13px;
+}
+.option.active{
+  background:var(--gold);
+  color:#241508;
+  border-color:var(--gold);
+}
+.price{
+  font-size:25px;
+  color:var(--gold);
+  font-weight:bold;
+  margin:15px 0;
+}
+.primary{
+  background:linear-gradient(135deg,#f0ce83,#b17a30);
+  color:#241508;
+  border:0;
+  border-radius:25px;
+  padding:14px 18px;
+  width:100%;
+  font-weight:bold;
+}
 .products{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 .product{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:16px;overflow:hidden;
- transition:.25s;
+  background:var(--panel);
+  border:1px solid #493522;
+  border-radius:15px;
+  overflow:hidden;
 }
-.product:hover{transform:translateY(-5px);border-color:var(--gold)}
-.product img{width:100%;height:220px;object-fit:cover}
-.product-info{padding:18px}
-.product h3{font-size:19px;margin-bottom:8px}
-.product p{font-size:13px;color:var(--muted);line-height:1.6}
-.price{color:var(--gold);font-size:20px;font-weight:bold;margin:15px 0}
-.product button{width:100%}
-.customizer{
- max-width:900px;margin:auto;
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:18px;padding:25px;
+.product img{
+  width:100%;
+  height:125px;
+  object-fit:cover;
+  display:block;
 }
-.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.field{margin-bottom:20px}
-.field label{display:block;color:var(--gold2);margin-bottom:10px}
-.field select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid var(--line);
- background:var(--panel2);color:white;
+.product-info{padding:11px}
+.product-name{font-weight:bold;font-size:14px}
+.product-price{color:var(--gold);margin:9px 0}
+.product button{
+  width:100%;
+  padding:9px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  background:transparent;
+  border-radius:18px;
 }
-.addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.addon{
- padding:12px;background:var(--panel2);
- border:1px solid var(--line);border-radius:9px;
- color:white;font-size:14px;
+.theme-row{display:flex;gap:8px;flex-wrap:wrap}
+.theme-row button{
+  flex:1;
+  min-width:90px;
+  border-radius:12px;
+  padding:11px 5px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--text);
 }
-.addon input{accent-color:var(--gold);margin-right:7px}
-.preview{
- background:var(--panel2);border-radius:15px;
- padding:20px;text-align:center;
+.cart-line{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #493522;
 }
-.preview img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.total{font-size:27px;color:var(--gold);font-weight:bold;margin:18px 0}
-.cart-panel{
- position:fixed;right:0;top:0;bottom:0;
- width:min(400px,100%);z-index:50;
- background:#1b120e;padding:25px;
- border-left:1px solid var(--line);
- transform:translateX(105%);transition:.3s;
- overflow-y:auto;
+input,textarea{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border:1px solid #76562f;
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
 }
-.cart-panel.open{transform:translateX(0)}
-.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.cart-item{padding:13px 0;border-bottom:1px solid var(--line)}
-.cart-item small{color:var(--muted)}
-.cart-total{font-size:23px;color:var(--gold);margin:20px 0}
-.close-btn{background:none;border:0;color:white;font-size:25px}
-.order-form input,.order-form textarea{
- width:100%;padding:13px;margin:8px 0;
- border-radius:8px;border:1px solid var(--line);
- background:var(--panel2);color:white;
-}
-.order-form textarea{min-height:80px}
 footer{
- text-align:center;padding:35px 15px;
- border-top:1px solid var(--line);
- color:var(--muted);line-height:2;
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
 }
-@media(max-width:750px){
- header{padding:13px 4%}
- nav{display:none}
- .hero{grid-template-columns:1fr;padding:55px 6%}
- .hero-image{height:260px}
- .products{grid-template-columns:1fr 1fr;gap:12px}
- .product img{height:150px}
- .product-info{padding:12px}
- .product h3{font-size:16px}
- .custom-grid{grid-template-columns:1fr}
- section{padding:45px 4%}
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:30;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
-@media(max-width:420px){
- .products{grid-template-columns:1fr 1fr}
- .product img{height:130px}
- .product-info{padding:10px}
- .product p{font-size:12px}
- .product .price{font-size:17px}
+.modal-box{
+  width:100%;
+  max-width:400px;
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:18px;
+  padding:20px;
+}
+.close{
+  float:right;
+  color:var(--gold);
+  background:none;
+  border:0;
+  font-size:22px;
 }
 </style>
 </head>
@@ -167,320 +225,251 @@ footer{
 <body>
 
 <header>
- <div class="logo">Choco<span>Lux</span></div>
- <nav>
-  <a href="#home">Bosh sahifa</a>
-  <a href="#products">Shokoladlar</a>
-  <a href="#custom">O‘zingiz yarating</a>
-  <a href="#contact">Aloqa</a>
- </nav>
- <button class="gold-btn cart-button" onclick="openCart()">
-  🛒 Savatcha <span class="cart-count" id="cartCount">0</span>
- </button>
+  <div class="logo">ChocoLux</div>
+  <div class="header-buttons">
+    <button class="btn" onclick="openAdmin()">Admin</button>
+    <button class="btn" onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+  </div>
 </header>
 
-<div class="hero" id="home">
- <div>
-  <div class="tag">PREMIUM CHOCOLATE COLLECTION</div>
-  <h1>Har bir luqmada <span>baxt</span></h1>
-  <p>
-   ChocoLux — eng nafis shokoladlar olami.
-   Sevimli ta’mlaringizni tanlang, o‘zingizga
-   xos shokolad yarating va buyurtma bering.
-  </p>
-  <a href="#products"><button class="gold-btn">Shokoladlarni ko‘rish</button></a>
- </div>
- <img class="hero-image"
- src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=85"
- alt="Premium shokolad">
-</div>
+<main>
 
-<section id="products">
- <div class="section-title">
-  <h2>Bizning shokoladlar</h2>
-  <p>Faqat shokolad mahsulotlari — nafis ta’m va sifat</p>
- </div>
-
- <div class="products" id="productList"></div>
+<section class="hero">
+  <small>PREMIUM CHOCOLATE</small>
+  <h1>Shirinlikning<br><span class="gold">oltin ta'mi</span></h1>
+  <p>O‘zingiz yoqtirgan shokoladni yarating.</p>
+  <button class="primary" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">
+    Shokolad yaratish
+  </button>
 </section>
 
-<section id="custom">
- <div class="section-title">
-  <h2>O‘zingizning shokoladingizni yarating</h2>
-  <p>Turini va qo‘shimchalarini tanlang</p>
- </div>
+<h2 class="section-title" id="builder">O‘z shokoladingizni yarating</h2>
 
- <div class="customizer">
-  <div class="custom-grid">
-   <div>
-    <div class="field">
-     <label>Shokolad turi</label>
-     <select id="chocoType" onchange="calculate()">
-      <option value="50000">Sutli shokolad — 50 000 so‘m</option>
-      <option value="55000">Qora shokolad — 55 000 so‘m</option>
-      <option value="60000">Oq shokolad — 60 000 so‘m</option>
-      <option value="75000">Pista shokoladi — 75 000 so‘m</option>
-     </select>
+<section class="card">
+  <div class="chocolate-preview">
+    <div class="bar" id="chocolateBar">
+      <div class="piece"></div><div class="piece"></div>
+      <div class="piece"></div><div class="piece"></div>
+      <div class="piece"></div><div class="piece"></div>
+      <div class="piece"></div><div class="piece"></div>
     </div>
-
-    <div class="field">
-     <label>Qo‘shimchalar</label>
-     <div class="addons">
-      <label class="addon"><input type="checkbox" value="10000" onchange="calculate()"> Bodom +10 000</label>
-      <label class="addon"><input type="checkbox" value="12000" onchange="calculate()"> Pista +12 000</label>
-      <label class="addon"><input type="checkbox" value="8000" onchange="calculate()"> Yong‘oq +8 000</label>
-      <label class="addon"><input type="checkbox" value="10000" onchange="calculate()"> Qulupnay +10 000</label>
-      <label class="addon"><input type="checkbox" value="7000" onchange="calculate()"> Karamel +7 000</label>
-      <label class="addon"><input type="checkbox" value="9000" onchange="calculate()"> Kokos +9 000</label>
-     </div>
-    </div>
-   </div>
-
-   <div class="preview">
-    <img src="https://images.unsplash.com/photo-1548907040-4d42e3c4b4a4?auto=format&fit=crop&w=700&q=85" alt="Shokolad namunasi">
-    <h3 style="margin-top:15px">Sizning shokoladingiz</h3>
-    <div class="total" id="customTotal">50 000 so‘m</div>
-    <button class="gold-btn" style="width:100%" onclick="addCustom()">Savatchaga qo‘shish</button>
-   </div>
   </div>
- </div>
+
+  <h3>1. Shokolad turini tanlang</h3>
+  <div class="options" id="types">
+    <button class="option active" onclick="chooseType(this,'Qora',35000,'#4b2415')">🍫 Qora</button>
+    <button class="option" onclick="chooseType(this,'Sutli',35000,'#95603a')">🥛 Sutli</button>
+    <button class="option" onclick="chooseType(this,'Oq',38000,'#e7d6ae')">🤍 Oq</button>
+    <button class="option" onclick="chooseType(this,'Pushti',40000,'#d9879b')">🌸 Pushti</button>
+  </div>
+
+  <h3>2. Qo‘shimchalarni tanlang</h3>
+  <div class="options" id="toppings">
+    <button class="option" onclick="toggleTopping(this,'Pista',5000)">💚 Pista +5 000</button>
+    <button class="option" onclick="toggleTopping(this,'Bodom',4000)">🌰 Bodom +4 000</button>
+    <button class="option" onclick="toggleTopping(this,'Qulupnay',6000)">🍓 Qulupnay +6 000</button>
+    <button class="option" onclick="toggleTopping(this,'Karamel',5000)">🍯 Karamel +5 000</button>
+    <button class="option" onclick="toggleTopping(this,'Kokos',3000)">🥥 Kokos +3 000</button>
+    <button class="option" onclick="toggleTopping(this,'Oltin',10000)">✨ Oltin bezak +10 000</button>
+  </div>
+
+  <div class="price" id="customPrice">35 000 so‘m</div>
+  <button class="primary" onclick="addCustomChocolate()">Savatchaga qo‘shish</button>
 </section>
 
-<div class="cart-panel" id="cartPanel">
- <div class="cart-head">
-  <h2 style="color:var(--gold)">Savatcha</h2>
-  <button class="close-btn" onclick="closeCart()">×</button>
- </div>
- <div id="cartItems"></div>
- <div class="cart-total" id="cartTotal">Jami: 0 so‘m</div>
+<h2 class="section-title">Bizning shokoladlar</h2>
+<div class="products" id="products"></div>
 
- <h3 style="margin:20px 0 10px">Buyurtma ma’lumotlari</h3>
- <div class="order-form">
+<h2 class="section-title">Dizayn mavzusi</h2>
+<section class="card">
+  <p>Sayt rangini tanlang:</p>
+  <div class="theme-row">
+    <button onclick="setTheme('dark')">🤎 Qora-oltin</button>
+    <button onclick="setTheme('white')">🤍 Oq-oltin</button>
+    <button onclick="setTheme('wine')">🍷 Bordo-oltin</button>
+  </div>
+</section>
+
+<section class="card" id="cartSection" style="display:none">
+  <h2>Savatcha</h2>
+  <div id="cartItems"></div>
+  <div class="price" id="cartTotal">0 so‘m</div>
+  <h3>Buyurtma ma'lumotlari</h3>
   <input id="customerName" placeholder="Ismingiz">
-  <input id="customerPhone" placeholder="+998 90 123 45 67">
-  <textarea id="customerAddress" placeholder="Yetkazib berish manzili"></textarea>
-  <button class="gold-btn" style="width:100%" onclick="sendOrder()">Buyurtma berish</button>
- </div>
+  <input id="customerPhone" placeholder="+998 telefon raqam" type="tel">
+  <textarea id="customerAddress" placeholder="Manzilingiz"></textarea>
+  <button class="primary" onclick="placeOrder()">Buyurtmani yuborish</button>
+  <p id="orderMessage"></p>
+</section>
+
+</main>
+
+<footer>© 2026 ChocoLux — Premium Chocolate</footer>
+
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeAdmin()">×</button>
+    <h2 class="gold">Admin kirish</h2>
+    <input id="adminUser" placeholder="Login">
+    <input id="adminPass" type="password" placeholder="Parol">
+    <button class="primary" onclick="loginAdmin()">Kirish</button>
+    <p id="adminMessage"></p>
+  </div>
 </div>
 
-<footer id="contact">
- <div class="logo">ChocoLux</div>
- Premium Chocolate Collection
- <br>Shirin lahzalar siz bilan!
- <br>© 2026 ChocoLux
-</footer>
 <script>
-/* MAHSULOTLAR */
-let products = [
- {
-  id:1,
-  name:"Premium sutli shokolad",
-  price:50000,
-  image:"https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=85",
-  desc:"Mayin va mazali sutli shokolad."
- },
- {
-  id:2,
-  name:"Qora shokolad",
-  price:55000,
-  image:"https://images.unsplash.com/photo-1548907040-4d42e3c4b4a4?auto=format&fit=crop&w=700&q=85",
-  desc:"Haqiqiy kakao ta'miga ega."
- },
- {
-  id:3,
-  name:"Oq shokolad",
-  price:60000,
-  image:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=85",
-  desc:"Yumshoq va nafis ta'm."
- },
- {
-  id:4,
-  name:"Pista shokoladi",
-  price:75000,
-  image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85",
-  desc:"Pista bilan boyitilgan shokolad."
- },
- {
-  id:5,
-  name:"Shokoladli konfet",
-  price:45000,
-  image:"https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=700&q=85",
-  desc:"Maxsus shokoladli konfetlar."
- },
- {
-  id:6,
-  name:"Premium shokolad to‘plami",
-  price:120000,
-  image:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85",
-  desc:"Sovg‘a uchun maxsus to‘plam."
- }
+let basePrice=35000;
+let chocolateType="Qora";
+let chocolateColor="#4b2415";
+let toppings=[];
+let cart=[];
+
+let products=[
+ {name:"Premium qora shokolad",price:45000,img:"https://images.unsplash.com/photo-1548907040-4d42f0a5b0c7?w=500"},
+ {name:"Sutli shokolad",price:40000,img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"},
+ {name:"Pista shokolad",price:55000,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"},
+ {name:"Oq shokolad",price:42000,img:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500"}
 ];
 
-let cart = [];
-
-/* NARX FORMATI */
-function money(number){
- return Number(number).toLocaleString("uz-UZ")+" so‘m";
+function money(n){
+ return n.toLocaleString("uz-UZ")+" so‘m";
 }
 
-/* MAHSULOTLARNI CHIQARISH */
-function renderProducts(){
- const list=document.getElementById("productList");
-
- list.innerHTML=products.map(p=>`
-  <div class="product">
-   <img src="${p.image}" alt="${p.name}">
-   <div class="product-info">
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-    <div class="price">${money(p.price)}</div>
-    <button class="gold-btn" onclick="addProduct(${p.id})">
-     Savatchaga qo‘shish
-    </button>
-   </div>
-  </div>
- `).join("");
+function chooseType(btn,name,price,color){
+ document.querySelectorAll("#types .option").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ chocolateType=name;
+ basePrice=price;
+ chocolateColor=color;
+ document.querySelectorAll(".piece").forEach(x=>x.style.background=color);
+ updatePrice();
 }
 
-/* SAVATCHAGA MAHSULOT QO‘SHISH */
-function addProduct(id){
- const product=products.find(p=>p.id===id);
- if(!product)return;
+function toggleTopping(btn,name,price){
+ btn.classList.toggle("active");
+ if(toppings.some(x=>x.name===name)){
+  toppings=toppings.filter(x=>x.name!==name);
+ }else{
+  toppings.push({name,price});
+ }
+ updatePrice();
+}
 
+function updatePrice(){
+ let total=basePrice+toppings.reduce((s,x)=>s+x.price,0);
+ document.getElementById("customPrice").textContent=money(total);
+}
+
+function addCustomChocolate(){
+ let total=basePrice+toppings.reduce((s,x)=>s+x.price,0);
  cart.push({
-  name:product.name,
-  price:product.price
+  name:chocolateType+" shokolad ("+toppings.map(x=>x.name).join(", ")+")",
+  price:total
  });
+ updateCart();
+ alert("Shokolad savatchaga qo‘shildi!");
+}
 
+function renderProducts(){
+ let html="";
+ products.forEach((p,i)=>{
+  html+=`
+   <div class="product">
+    <img src="${p.img}" alt="${p.name}">
+    <div class="product-info">
+     <div class="product-name">${p.name}</div>
+     <div class="product-price">${money(p.price)}</div>
+     <button onclick="addProduct(${i})">Savatchaga qo‘shish</button>
+    </div>
+   </div>`;
+ });
+ document.getElementById("products").innerHTML=html;
+}
+
+function addProduct(i){
+ cart.push({...products[i]});
  updateCart();
  alert("Mahsulot savatchaga qo‘shildi!");
 }
 
-/* SHAXSIY SHOKOLAD NARXI */
-function calculate(){
- let total=Number(document.getElementById("chocoType").value);
-
- document.querySelectorAll(".addons input:checked").forEach(item=>{
-  total+=Number(item.value);
- });
-
- document.getElementById("customTotal").textContent=money(total);
- return total;
-}
-
-/* SHAXSIY SHOKOLADNI SAVATCHAGA */
-function addCustom(){
- const select=document.getElementById("chocoType");
- const name=select.options[select.selectedIndex].text.split(" — ")[0];
-
- let addons=[];
- document.querySelectorAll(".addons input:checked").forEach(item=>{
-  addons.push(item.parentElement.textContent.trim());
- });
-
- let total=calculate();
-
- cart.push({
-  name:name+(addons.length?" + "+addons.join(", "):""),
-  price:total
- });
-
- updateCart();
- alert("Siz yaratgan shokolad savatchaga qo‘shildi!");
-}
-
-/* SAVATCHANI YANGILASH */
 function updateCart(){
- const items=document.getElementById("cartItems");
- const total=document.getElementById("cartTotal");
-
- items.innerHTML="";
-
- let sum=0;
-
- cart.forEach((item,index)=>{
-  sum+=item.price;
-
-  items.innerHTML+=`
-   <div class="cart-item">
-    <div style="display:flex;justify-content:space-between;gap:10px">
-     <div>
-      <b>${item.name}</b><br>
-      <small>${money(item.price)}</small>
-     </div>
-     <button onclick="removeItem(${index})"
-      style="background:none;border:0;color:#e9a18c;font-size:20px">×</button>
-    </div>
-   </div>
-  `;
- });
-
- total.textContent="Jami: "+money(sum);
-
  document.getElementById("cartCount").textContent=cart.length;
+ let html="",total=0;
+ cart.forEach((p,i)=>{
+  total+=p.price;
+  html+=`<div class="cart-line">
+   <span>${p.name}</span>
+   <span>${money(p.price)}
+   <button onclick="removeItem(${i})">✕</button></span>
+  </div>`;
+ });
+ document.getElementById("cartItems").innerHTML=html||"Savatcha bo‘sh";
+ document.getElementById("cartTotal").textContent=money(total);
 }
 
-/* MAHSULOTNI O‘CHIRISH */
-function removeItem(index){
- cart.splice(index,1);
+function removeItem(i){
+ cart.splice(i,1);
  updateCart();
 }
 
-/* SAVATCHANI OCHISH */
-function openCart(){
- document.getElementById("cartPanel").classList.add("open");
+function showCart(){
+ let s=document.getElementById("cartSection");
+ s.style.display="block";
+ s.scrollIntoView({behavior:"smooth"});
 }
 
-/* SAVATCHANI YOPISH */
-function closeCart(){
- document.getElementById("cartPanel").classList.remove("open");
+function placeOrder(){
+ let name=document.getElementById("customerName").value.trim();
+ let phone=document.getElementById("customerPhone").value.trim();
+ let address=document.getElementById("customerAddress").value.trim();
+
+ if(!cart.length){alert("Savatcha bo‘sh!");return}
+ if(!name||!phone||!address){alert("Barcha ma'lumotlarni kiriting!");return}
+
+ document.getElementById("orderMessage").textContent=
+ "Buyurtma ma'lumotlari tayyorlandi. Telegramga yuborish uchun server ulanishi kerak.";
 }
 
-/* BUYURTMA YUBORISH */
-function sendOrder(){
- if(cart.length===0){
-  alert("Savatchangiz bo‘sh!");
-  return;
+function setTheme(theme){
+ if(theme==="white"){
+  document.documentElement.style.setProperty("--bg","#f7f1e7");
+  document.documentElement.style.setProperty("--panel","#fffaf1");
+  document.documentElement.style.setProperty("--text","#35251b");
+  document.documentElement.style.setProperty("--muted","#786858");
+ }else if(theme==="wine"){
+  document.documentElement.style.setProperty("--bg","#260d19");
+  document.documentElement.style.setProperty("--panel","#3a1727");
+  document.documentElement.style.setProperty("--text","#fff0e9");
+  document.documentElement.style.setProperty("--muted","#d0aeb8");
+ }else{
+  document.documentElement.style.setProperty("--bg","#130d0a");
+  document.documentElement.style.setProperty("--panel","#211611");
+  document.documentElement.style.setProperty("--text","#fff4df");
+  document.documentElement.style.setProperty("--muted","#b9a58d");
  }
-
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("customerAddress").value.trim();
-
- if(!name||!phone||!address){
-  alert("Ism, telefon va manzilni kiriting!");
-  return;
- }
-
- let total=cart.reduce((sum,item)=>sum+item.price,0);
-
- let message=
-  "🍫 CHOCOLUX BUYURTMASI\n\n"+
-  "👤 Ism: "+name+"\n"+
-  "📞 Telefon: "+phone+"\n"+
-  "📍 Manzil: "+address+"\n\n"+
-  "🛍 Mahsulotlar:\n";
-
- cart.forEach((item,index)=>{
-  message+=(index+1)+". "+item.name+
-  " — "+money(item.price)+"\n";
- });
-
- message+="\n💰 JAMI: "+money(total);
-
- /* Telegram botga yuborish server orqali ulanadi */
- alert(
-  "Buyurtma ma'lumotlari tayyorlandi!\n"+
-  "Telegram botni ulash uchun server sozlamasi kerak."
- );
-
- console.log(message);
+ localStorage.setItem("chocoluxTheme",theme);
 }
 
-/* SAYTNI ISHGA TUSHIRISH */
+function openAdmin(){
+ document.getElementById("adminModal").style.display="flex";
+}
+function closeAdmin(){
+ document.getElementById("adminModal").style.display="none";
+}
+function loginAdmin(){
+ let u=document.getElementById("adminUser").value;
+ let p=document.getElementById("adminPass").value;
+ if(u==="admin"&&p==="Choco123"){
+  document.getElementById("adminMessage").textContent=
+   "Demo kirish muvaffaqiyatli. Haqiqiy admin paneli uchun xavfsiz server kerak.";
+ }else{
+  document.getElementById("adminMessage").textContent="Login yoki parol noto‘g‘ri.";
+ }
+}
+
 renderProducts();
 updateCart();
-calculate();
+setTheme(localStorage.getItem("chocoluxTheme")||"dark");
 </script>
 
 </body>
