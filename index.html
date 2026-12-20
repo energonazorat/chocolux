@@ -16,7 +16,7 @@ button,input,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;t
 .choco:before{content:"";position:absolute;inset:8px;border-radius:13px;background:repeating-linear-gradient(0deg,transparent 0 51px,#17070066 52px 56px),repeating-linear-gradient(90deg,transparent 0 51px,#17070066 52px 56px);border:1px solid #d18b4b55}
 .choco:after{content:"";position:absolute;inset:0;border-radius:17px;background:linear-gradient(120deg,#fff3 0%,transparent 24%,transparent 72%,#0004 100%);pointer-events:none}
 .choco.milk{background:linear-gradient(145deg,#c77a3d,#713313 70%);border-color:#e6a15c}.choco.white{background:linear-gradient(145deg,#fff0c4,#c99d57 70%);border-color:#fff0c4}.choco.ruby{background:linear-gradient(145deg,#ed8b9b,#8d2943 70%);border-color:#ffb2bd}
-.topping{position:absolute;z-index:3;transform:translate(-50%,-50%) rotateZ(13deg) rotateX(-52deg);font-size:34px;line-height:1;cursor:grab;touch-action:none;filter:drop-shadow(2px 4px 2px #0009);user-select:none}.topping:active{cursor:grabbing}.topping.dragging{filter:drop-shadow(0 0 8px var(--gold))}.stage-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.stage-tools button{background:#351909;color:var(--gold2);border:1px solid var(--line);border-radius:18px;padding:8px 12px}.stage-tools button.active{background:var(--gold);color:#291404}.orderbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.price{font-size:clamp(22px,3vw,32px);color:var(--gold);font-weight:800}.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#321707;color:var(--gold);font-size:20px}
+.topping{position:absolute;z-index:3;transform:translate(-50%,-50%) rotateZ(13deg) rotateX(-52deg);font-size:34px;line-height:1;cursor:grab;touch-action:none;filter:drop-shadow(2px 4px 2px #0009);user-select:none}.topping:active{cursor:grabbing}.topping.dragging{filter:drop-shadow(0 0 8px var(--gold))}.topping img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #f4c15c}.choice img{width:34px;height:34px;object-fit:cover;border-radius:8px}.product .pic img{width:100%;height:130px;object-fit:cover;border-radius:10px}.choco.auto-spin{animation:slowTurn 12s ease-in-out infinite alternate}.stage:after{content:"360°  •  Barmoq bilan aylantiring";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;color:#ffe2a3;background:#2b1409bb;border:1px solid #9b642d;padding:7px 13px;border-radius:20px;white-space:nowrap;pointer-events:none}@keyframes slowTurn{0%{transform:rotateX(52deg) rotateZ(-13deg)}100%{transform:rotateX(48deg) rotateZ(8deg)}}.stage-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.stage-tools button{background:#351909;color:var(--gold2);border:1px solid var(--line);border-radius:18px;padding:8px 12px}.stage-tools button.active{background:var(--gold);color:#291404}.orderbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.price{font-size:clamp(22px,3vw,32px);color:var(--gold);font-weight:800}.qty{display:flex;align-items:center;gap:12px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#321707;color:var(--gold);font-size:20px}
 .section-title{font:30px Georgia,serif;color:var(--gold2);margin:36px 0 15px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{padding:15px}.product .pic{font-size:54px;text-align:center;padding:18px;background:#4a2815;border-radius:14px}.product h3{margin:12px 0 5px}.product p{color:var(--gold);font-weight:bold}.product button{width:100%}
 .adminbox{padding:18px;margin-top:25px;display:none}.adminbox.show{display:block}.adminhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}.adminnav{display:flex;flex-direction:column;gap:8px}.adminnav button{background:#3b1d0d;border:1px solid var(--line);color:white;padding:12px;text-align:left;border-radius:10px}.admincontent{min-width:0}.admincontent h3{color:var(--gold2)}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #69401f;text-align:left}.admin-table input{width:110px;max-width:100%;background:#1c0d06;color:white;border:1px solid var(--line);border-radius:7px;padding:8px}.admin-table button{padding:7px 10px;border-radius:8px;border:0}.admin-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-form input,.admin-form select{background:#1c0d06;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:120px}
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}.modal.show{display:flex}.modalcard{width:min(420px,100%);background:#2a1308;border:1px solid var(--gold);border-radius:18px;padding:22px}.modalcard input{width:100%;padding:12px;background:#160903;border:1px solid var(--line);border-radius:9px;color:white;margin:10px 0}.cartlist{max-height:45vh;overflow:auto}.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -53,7 +53,7 @@ footer{padding:30px;text-align:center;color:var(--muted);border-top:1px solid #5
    <div class="stage" id="stage">
     <div class="choco-shadow"></div><div class="choco" id="choco"></div>
    </div>
-   <div class="stage-tools">
+   <div id="selectedList" class="hint" style="min-height:24px;margin:0 0 8px;text-align:center">Hozircha qo‘shimcha tanlanmagan</div><div class="stage-tools">
     <button onclick="rotateChoco(-12)">↶ Aylantirish</button><button onclick="rotateChoco(12)">↷ Aylantirish</button><button onclick="removeSelected()">✕ Olib tashlash</button><button onclick="clearToppings()">Tozalash</button>
    </div>
    <div class="orderbar" style="margin-top:15px">
@@ -110,12 +110,13 @@ let selectedChoco='dark',qty=1,selectedTopping=null,placed=[],rotation=-13,admin
 const money=n=>Math.round(n).toLocaleString('uz-UZ')+' so‘m';
 const save=()=>localStorage.setItem('chocoData',JSON.stringify(data));
 const ingredient=id=>data.ingredients.find(x=>x.id===id);
+const visual=x=>x.image?`<img src="${x.image}" alt="${x.name}">`:x.emoji;
 function renderChoices(){
  const groups={choco:'chocoChoices',fruit:'fruitChoices',nut:'nutChoices',extra:'extraChoices'};
  Object.entries(groups).forEach(([group,elid])=>{
   document.getElementById(elid).innerHTML=data.ingredients.filter(x=>x.group===group).map(x=>{
    const chosen=group==='choco'?selectedChoco===x.id:placed.some(p=>p.id===x.id);
-   return `<button class="choice ${chosen?'selected':''}" onclick="${group==='choco'?`selectChoco('${x.id}')`:`addTopping('${x.id}')`}"><span class="emoji">${x.emoji}</span><span>${x.name}</span><small>${group==='choco'?money(x.price):'+'+money(x.price)}</small></button>`;
+   return `<button class="choice ${chosen?'selected':''}" onclick="${group==='choco'?`selectChoco('${x.id}')`:`addTopping('${x.id}')`}"><span class="emoji">${visual(x)}</span><span>${x.name}</span><small>${group==='choco'?money(x.price):'+'+money(x.price)}</small></button>`;
   }).join('');
  });
 }
@@ -129,10 +130,11 @@ function renderToppings(){
  const choco=document.getElementById('choco');choco.querySelectorAll('.topping').forEach(e=>e.remove());
  placed.forEach(p=>{
   const item=ingredient(p.id);if(!item)return;
-  const el=document.createElement('div');el.className='topping'+(selectedTopping===p.uid?' dragging':'');el.textContent=item.emoji;el.style.left=p.x+'%';el.style.top=p.y+'%';el.dataset.uid=p.uid;
+  const el=document.createElement('div');el.className='topping'+(selectedTopping===p.uid?' dragging':'');el.innerHTML=item.image?`<img src="${item.image}" alt="${item.name}">`:item.emoji;el.style.left=p.x+'%';el.style.top=p.y+'%';el.dataset.uid=p.uid;
   el.addEventListener('pointerdown',startDrag);el.addEventListener('click',e=>{e.stopPropagation();selectedTopping=p.uid;renderToppings()});
   choco.appendChild(el);
  });
+ const list=document.getElementById('selectedList');if(list)list.textContent=placed.length?'Tanlanganlar: '+placed.map(p=>ingredient(p.id)?.name).filter(Boolean).join(' · '):'Hozircha qo‘shimcha tanlanmagan';
 }
 let drag=null;
 function startDrag(e){
@@ -145,7 +147,8 @@ function moveDrag(e){if(!drag)return;const r=document.getElementById('choco').ge
 function endDrag(){if(drag){drag.el.classList.remove('dragging');drag.el.removeEventListener('pointermove',moveDrag);drag=null}}
 function removeSelected(){if(selectedTopping!==null){placed=placed.filter(p=>String(p.uid)!==String(selectedTopping));selectedTopping=null;renderToppings();renderChoices();updatePrice()}}
 function clearToppings(){placed=[];selectedTopping=null;renderToppings();renderChoices();updatePrice()}
-function rotateChoco(n){rotation+=n;document.getElementById('choco').style.transform=`rotateX(52deg) rotateZ(${rotation}deg)`}
+function rotateChoco(n){rotation+=n;const c=document.getElementById('choco');c.classList.remove('auto-spin');c.style.transform=`rotateX(52deg) rotateZ(${rotation}deg)`}
+let stageStart=null;document.getElementById('stage').addEventListener('pointerdown',e=>{if(e.target.closest('.topping'))return;stageStart={x:e.clientX,y:e.clientY};});document.getElementById('stage').addEventListener('pointerup',e=>{if(!stageStart)return;const dx=e.clientX-stageStart.x;if(Math.abs(dx)>12)rotateChoco(dx*.35);stageStart=null;});
 function changeQty(n){qty=Math.max(1,Math.min(30,qty+n));document.getElementById('qty').textContent=qty;updatePrice()}
 function currentPrice(){return (ingredient(selectedChoco)?.price||35000)+placed.reduce((s,p)=>s+(ingredient(p.id)?.price||0),0)}
 function updatePrice(){document.getElementById('totalPrice').textContent=money(currentPrice()*qty)}
@@ -155,7 +158,7 @@ function openCart(){document.getElementById('cartItems').innerHTML=cart.length?c
 function removeCart(i){cart.splice(i,1);localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();openCart()}
 function placeOrder(){if(!cart.length){alert('Savat bo‘sh');return}const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim();if(!name||!phone){alert('Ism va telefon raqamini kiriting');return}let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');orders.push({name,phone,items:cart,total:cart.reduce((s,x)=>s+x.price*x.qty,0),date:new Date().toLocaleString('uz-UZ')});localStorage.setItem('chocoOrders',JSON.stringify(orders));cart=[];localStorage.setItem('chocoCart','[]');updateCartCount();closeModal('cartModal');alert('Buyurtmangiz qabul qilindi!')}
 
-function renderProducts(){document.getElementById('products').innerHTML=data.products.map(p=>`<article class="product"><div class="pic">${p.emoji||'🍫'}</div><h3>${p.name}</h3><p>${money(p.price)}</p><button class="goldbtn" onclick="quickAdd(${p.id})">Savatga qo‘shish</button></article>`).join('')}
+function renderProducts(){document.getElementById('products').innerHTML=data.products.map(p=>`<article class="product"><div class="pic">${p.image?`<img src="${p.image}" alt="${p.name}">`:(p.emoji||'🍫')}</div><h3>${p.name}</h3><p>${money(p.price)}</p><button class="goldbtn" onclick="quickAdd(${p.id})">Savatga qo‘shish</button></article>`).join('')}
 function quickAdd(id){const p=data.products.find(x=>x.id===id);if(!p)return;cart.push({name:p.name,price:p.price,qty:1});localStorage.setItem('chocoCart',JSON.stringify(cart));updateCartCount();alert('Savatga qo‘shildi')}
 function adminEntry(){if(admin){document.getElementById('adminBox').classList.add('show');document.getElementById('adminBox').scrollIntoView();return}document.getElementById('loginModal').classList.add('show')}
 function loginAdmin(){if(document.getElementById('adminPass').value===adminPassword){admin=true;closeModal('loginModal');document.getElementById('adminBox').classList.add('show');showAdminTab('prices');document.getElementById('adminBox').scrollIntoView()}else document.getElementById('loginError').textContent='Parol noto‘g‘ri'}
@@ -163,19 +166,21 @@ function adminLogout(){admin=false;document.getElementById('adminBox').classList
 function showAdminTab(tab){
  if(!admin)return;const box=document.getElementById('adminContent');
  if(tab==='prices'){box.innerHTML='<h3>Mahsulot va qo‘shimchalar narxi</h3><table class="admin-table"><thead><tr><th>Nomi</th><th>Narxi (so‘m)</th><th>Saqlash</th></tr></thead><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td><input type="number" min="0" id="price-${x.id}" value="${x.price}"></td><td><button class="goldbtn" onclick="saveIngredientPrice('${x.id}')">Saqlash</button></td></tr>`).join('')+'</tbody></table>'}
- if(tab==='products'){box.innerHTML='<h3>Katalog mahsulotlari</h3><div class="admin-form"><input id="newName" placeholder="Mahsulot nomi"><input id="newPrice" type="number" placeholder="Narxi"><input id="newEmoji" placeholder="Emoji" value="🍫"><button class="goldbtn" onclick="addProduct()">+ Qo‘shish</button></div><table class="admin-table"><tbody>'+data.products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${money(p.price)}</td><td><button onclick="editProduct(${p.id})">Tahrirlash</button> <button onclick="deleteProduct(${p.id})">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
- if(tab==='ingredients'){box.innerHTML='<h3>Yangi meva yoki qo‘shimcha qo‘shish</h3><div class="admin-form"><input id="ingredientName" placeholder="Nomi (masalan, Mango)"><input id="ingredientEmoji" placeholder="Emoji" value="🥭"><select id="ingredientGroup"><option value="fruit">Meva</option><option value="nut">Yong‘oq</option><option value="extra">Qo‘shimcha</option><option value="choco">Shokolad turi</option></select><input id="ingredientPrice" type="number" min="0" placeholder="Narxi (so‘m)"><button class="goldbtn" onclick="addIngredient()">+ Katalogga qo‘shish</button></div><h3>Mavjud meva va qo‘shimchalar</h3><table class="admin-table"><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td>${x.group==='fruit'?'Meva':x.group==='nut'?'Yong‘oq':x.group==='extra'?'Qo‘shimcha':'Shokolad'}</td><td>${money(x.price)}</td><td><button onclick="deleteIngredient('${x.id}')">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
+ if(tab==='products'){box.innerHTML='<h3>Katalog mahsulotlari</h3><div class="admin-form"><input id="newName" placeholder="Mahsulot nomi"><input id="newPrice" type="number" placeholder="Narxi"><input id="newEmoji" placeholder="Emoji" value="🍫"><input id="newImage" type="file" accept="image/*" aria-label="Mahsulot rasmi"><button class="goldbtn" onclick="addProduct()">+ Qo‘shish</button></div><table class="admin-table"><tbody>'+data.products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${money(p.price)}</td><td><button onclick="editProduct(${p.id})">Tahrirlash</button> <button onclick="deleteProduct(${p.id})">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
+ if(tab==='ingredients'){box.innerHTML='<h3>Yangi meva yoki qo‘shimcha qo‘shish</h3><div class="admin-form"><input id="ingredientName" placeholder="Nomi (masalan, Mango)"><input id="ingredientEmoji" placeholder="Emoji" value="🥭"><select id="ingredientGroup"><option value="fruit">Meva</option><option value="nut">Yong‘oq</option><option value="extra">Qo‘shimcha</option><option value="choco">Shokolad turi</option></select><input id="ingredientPrice" type="number" min="0" placeholder="Narxi (so‘m)"><input id="ingredientImage" type="file" accept="image/*" aria-label="Mahsulot rasmi"><button class="goldbtn" onclick="addIngredient()">+ Katalogga qo‘shish</button></div><h3>Mavjud meva va qo‘shimchalar</h3><table class="admin-table"><tbody>'+data.ingredients.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td>${x.group==='fruit'?'Meva':x.group==='nut'?'Yong‘oq':x.group==='extra'?'Qo‘shimcha':'Shokolad'}</td><td>${money(x.price)}</td><td><button onclick="deleteIngredient('${x.id}')">O‘chirish</button></td></tr>`).join('')+'</tbody></table>'}
  if(tab==='orders'){let orders=JSON.parse(localStorage.getItem('chocoOrders')||'[]');box.innerHTML='<h3>Mijoz buyurtmalari</h3>'+(orders.length?orders.slice().reverse().map(o=>`<div class="product" style="margin:8px 0"><b>${o.name}</b> · ${o.phone}<p>${o.date}</p><p>${o.items.map(i=>i.name+' × '+i.qty).join('<br>')}</p><strong>${money(o.total)}</strong></div>`).join(''):'Hozircha buyurtma yo‘q')}
  if(tab==='password'){box.innerHTML='<h3>Admin parolini almashtirish</h3><div class="admin-form"><input id="newPassword" type="password" placeholder="Yangi parol"><button class="goldbtn" onclick="changePassword()">Saqlash</button></div><p class="hint">Dastlabki parol: choco2026. Birinchi kirishda uni almashtiring.</p>'}
 }
-function addIngredient(){
+function readImage(input){return new Promise(resolve=>{const file=input?.files?.[0];if(!file)return resolve('');if(!file.type.startsWith('image/'))return resolve('');if(file.size>1200000){alert('Rasm hajmi 1.2 MB dan kichik bo‘lsin');return resolve('')}const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve('');reader.readAsDataURL(file)})}
+async function addIngredient(){
  const name=document.getElementById('ingredientName').value.trim();
  const emoji=document.getElementById('ingredientEmoji').value.trim()||'🍫';
  const group=document.getElementById('ingredientGroup').value;
  const price=Number(document.getElementById('ingredientPrice').value);
  if(!name||!Number.isFinite(price)||price<0)return alert('Nom va narxni to‘g‘ri kiriting');
+ const image=await readImage(document.getElementById('ingredientImage'));
  const id='custom_'+Date.now();
- data.ingredients.push({id,name,emoji,group,price});
+ data.ingredients.push({id,name,emoji,group,price,image});
  save();renderChoices();updatePrice();showAdminTab('ingredients');
  alert('Yangi mahsulot katalogga qo‘shildi');
 }
@@ -186,7 +191,7 @@ function deleteIngredient(id){
  if(selectedChoco===id)selectedChoco='dark';save();renderChoices();renderToppings();updatePrice();showAdminTab('ingredients');
 }
 function saveIngredientPrice(id){const v=Number(document.getElementById('price-'+id).value);if(!Number.isFinite(v)||v<0)return alert('Narxni to‘g‘ri kiriting');ingredient(id).price=v;save();renderChoices();updatePrice();showAdminTab('prices');alert('Narx saqlandi')}
-function addProduct(){const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),emoji=document.getElementById('newEmoji').value||'🍫';if(!name||price<0||!Number.isFinite(price))return alert('Nom va narxni to‘g‘ri kiriting');data.products.push({id:Date.now(),name,price,emoji});save();renderProducts();showAdminTab('products')}
+async function addProduct(){const name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),emoji=document.getElementById('newEmoji').value||'🍫';if(!name||price<0||!Number.isFinite(price))return alert('Nom va narxni to‘g‘ri kiriting');const image=await readImage(document.getElementById('newImage'));data.products.push({id:Date.now(),name,price,emoji,image});save();renderProducts();showAdminTab('products')}
 function editProduct(id){const p=data.products.find(x=>x.id===id);const n=prompt('Mahsulot nomi',p.name);if(n===null)return;const v=prompt('Narxi (so‘m)',p.price);if(v===null)return;p.name=n.trim()||p.name;p.price=Math.max(0,Number(v)||0);save();renderProducts();showAdminTab('products')}
 function deleteProduct(id){if(!confirm('Mahsulot o‘chirilsinmi?'))return;data.products=data.products.filter(x=>x.id!==id);save();renderProducts();showAdminTab('products')}
 function changePassword(){const p=document.getElementById('newPassword').value;if(p.length<6)return alert('Parol kamida 6 ta belgidan iborat bo‘lsin');adminPassword=p;localStorage.setItem('chocoAdminPass',p);alert('Parol almashtirildi')}
